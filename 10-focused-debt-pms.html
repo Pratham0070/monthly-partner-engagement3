@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>10 · Debt PMS — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+<style>
+  body[data-page="10-focused-debt-pms"] .cmp{border:1px solid var(--line-mid);border-radius:8px;background:var(--bg-card);padding:20px 22px 18px;margin:20px 0 26px}
+  body[data-page="10-focused-debt-pms"] .cmp-head h3{margin:0 0 4px;color:var(--cream);font-size:18px}
+  body[data-page="10-focused-debt-pms"] .cmp-sub{color:var(--text-3);font-size:12.5px;font-style:italic;margin-bottom:14px}
+  body[data-page="10-focused-debt-pms"] .cmp-pri{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  body[data-page="10-focused-debt-pms"] .cmp-pri button{font-family:inherit;font-size:12px;letter-spacing:.4px;color:var(--text-2);background:transparent;border:1px solid var(--line-mid);border-radius:20px;padding:7px 15px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+  body[data-page="10-focused-debt-pms"] .cmp-pri button:hover{border-color:var(--gold);color:var(--gold-light)}
+  body[data-page="10-focused-debt-pms"] .cmp-pri button.on{background:linear-gradient(135deg,#D2AA72,#B0884F);border-color:transparent;color:#1A1208;font-weight:700}
+  body[data-page="10-focused-debt-pms"] .cmp-verdict{border:1px solid var(--line-mid);border-left:3px solid var(--gold);border-radius:5px;background:rgba(189,149,104,.06);padding:12px 16px;font-size:13.5px;color:var(--text-1);line-height:1.55;margin-bottom:16px}
+  body[data-page="10-focused-debt-pms"] .cmp-verdict .vb{display:inline-block;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:#1A1208;background:var(--gold-light);border-radius:4px;padding:2px 8px;margin-right:8px}
+  body[data-page="10-focused-debt-pms"] .cmp-verdict b{color:var(--gold-light)}
+  body[data-page="10-focused-debt-pms"] table.cmp-tbl{width:100%;border-collapse:collapse;font-size:13px}
+  body[data-page="10-focused-debt-pms"] table.cmp-tbl th{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line-mid);color:var(--gold-light);font-weight:700;vertical-align:top}
+  body[data-page="10-focused-debt-pms"] table.cmp-tbl th[data-pms] span{display:block;font-weight:400;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--text-3);margin-top:3px}
+  body[data-page="10-focused-debt-pms"] table.cmp-tbl td{padding:11px 13px;border-bottom:1px solid var(--line);color:var(--text-1);vertical-align:top}
+  body[data-page="10-focused-debt-pms"] table.cmp-tbl td:first-child,body[data-page="10-focused-debt-pms"] table.cmp-tbl th:first-child{color:var(--text-3);font-weight:600;white-space:nowrap}
+  body[data-page="10-focused-debt-pms"] table.cmp-tbl .win{background:rgba(189,149,104,.12);transition:background .2s}
+  body[data-page="10-focused-debt-pms"] table.cmp-tbl th.win{background:rgba(189,149,104,.22)}
+  body[data-page="10-focused-debt-pms"] .cmp-foot{font-size:11px;color:var(--text-3);font-style:italic;margin-top:12px;line-height:1.5}
+  body[data-page="10-focused-debt-pms"] .pms-nav-item .pms-meta{display:block;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:.2px;color:var(--gold-light);margin-top:4px;font-style:normal}
+  /* Comparison tile + modal */
+  body[data-page="10-focused-debt-pms"] .cmp-head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin:18px 0 10px}
+  body[data-page="10-focused-debt-pms"] .cmp-head-row .section-head{margin:0}
+  body[data-page="10-focused-debt-pms"] .cmp-tile{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;max-width:400px;text-align:left;margin:0;background:linear-gradient(135deg,#D2AA72,#B0884F);border:none;border-radius:7px;padding:18px 26px;cursor:pointer;font-family:inherit;box-shadow:0 4px 18px rgba(189,149,104,.3);transition:filter .2s,box-shadow .2s,transform .2s}
+  body[data-page="10-focused-debt-pms"] .cmp-tile:hover{filter:brightness(1.06);box-shadow:0 10px 28px rgba(189,149,104,.45);transform:translateY(-2px)}
+  body[data-page="10-focused-debt-pms"] .cmp-tile-lhs{display:flex;flex-direction:column;gap:5px}
+  body[data-page="10-focused-debt-pms"] .cmp-tile-eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(26,18,8,.6);font-weight:700}
+  body[data-page="10-focused-debt-pms"] .cmp-tile-t{font-size:18px;color:#1A1208;font-weight:700;letter-spacing:.2px}
+  body[data-page="10-focused-debt-pms"] .cmp-tile-arrow{color:#1A1208;font-size:24px;font-weight:700;line-height:1}
+  body[data-page="10-focused-debt-pms"] .cmp-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;background:rgba(6,6,6,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:30px}
+  body[data-page="10-focused-debt-pms"] .cmp-modal[hidden]{display:none}
+  body[data-page="10-focused-debt-pms"] .cmp-modal-inner{position:relative;width:min(980px,96vw);max-height:none;background:linear-gradient(180deg,#16120E,#0E0C0A);border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.7);padding:26px 28px 24px}
+  body[data-page="10-focused-debt-pms"] .cmp-close{position:absolute;top:14px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-mid);background:transparent;color:var(--text-2);font-size:20px;line-height:1;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  body[data-page="10-focused-debt-pms"] .cmp-close:hover{background:var(--gold);color:#1A1208;border-color:transparent}
+  body[data-page="10-focused-debt-pms"] .cmp-modal-title{font-size:20px;font-weight:700;color:var(--cream);margin-bottom:4px;padding-right:36px}
+</style>
+</head>
+<body class="view-mode pastel" data-page="10-focused-debt-pms">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">10 · DEBT PMS</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+  </div>
+</div>
+
+<section>
+  <div class="cmp-head-row">
+    <div class="section-head"><h2>10 · Debt PMS</h2><span class="src">All options from Centricity Reckoner — May 2026 · Performance as on 30-Apr-2026</span></div>
+    <button type="button" class="cmp-tile" id="cmpTrigger">
+      <span class="cmp-tile-t">Comparison</span>
+      <span class="cmp-tile-arrow">→</span>
+    </button>
+  </div>
+
+  <div class="cmp-modal" id="cmpModal" hidden>
+    <div class="cmp-modal-inner">
+      <button type="button" class="cmp-close" id="cmpClose" aria-label="Close">×</button>
+      <div class="cmp-modal-title">Which Debt PMS fits best?</div>
+    <div class="cmp-sub">Pick what matters most for the client — the table highlights the best fit and explains why.</div>
+    <div class="cmp-pri">
+      <button type="button" data-pri="balanced" class="on">Balanced</button>
+      <button type="button" data-pri="yield">Highest yield</button>
+      <button type="button" data-pri="safety">Capital safety</button>
+      <button type="button" data-pri="liquidity">Short horizon / liquidity</button>
+      <button type="button" data-pri="ticket">Lowest entry</button>
+    </div>
+    <div class="cmp-verdict" id="cmpVerdict"></div>
+    <div style="overflow-x:auto">
+    <table class="cmp-tbl">
+      <thead><tr>
+        <th>Criterion</th>
+        <th data-pms="neo">Neo Yield Enhancer<span>Short Term</span></th>
+        <th data-pms="phillip">Phillip Conservative Credit<span>Medium Term</span></th>
+        <th data-pms="sundaram">Sundaram F.I.R.S.T.<span>Medium–Long Term</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Strategy / horizon</td><td>Short term · ~3-month hold</td><td>Medium term</td><td>Medium–long · 2.5–3 yr</td></tr>
+        <tr><td>Credit quality</td><td>NBFC bonds · AAA to A-</td><td>AAA–AA- ≥50% · A+ ≤50%</td><td>AAA to BBB (variant-based)</td></tr>
+        <tr><td>Expected YTM</td><td>~10.0–10.1%</td><td>~10.0–10.5%</td><td>9–13% (Cons 9 / Mod 10 / Agg 12)</td></tr>
+        <tr><td>Est. gross return p.a.</td><td>~10.5–11.5%</td><td>~10.2% (regular option)</td><td>9–13%</td></tr>
+        <tr><td>1-Year return*</td><td>11.25%</td><td>~11.0–11.2%</td><td>~9–11% (by variant)</td></tr>
+        <tr><td>Liquidity / redemption</td><td>3-mo lock-in, then NIL exit · 2% quarterly cashflow</td><td>Within 7 working days · 1% if &lt;1 yr</td><td>2% if &lt;1 yr · 1% if &lt;2 yr</td></tr>
+        <tr><td>Portfolio duration</td><td>Short</td><td>Medium</td><td>2.5–3 years</td></tr>
+        <tr><td>Minimum investment</td><td>₹1 Crore</td><td>₹50 Lakhs</td><td>₹50 Lakhs</td></tr>
+        <tr><td>AUM</td><td>~₹1,500 Cr</td><td>~₹102 Cr</td><td>~₹78 Cr</td></tr>
+        <tr><td>Management fee</td><td>1.25% (&lt;₹15 Cr) / 1.00% (&gt;₹15 Cr)</td><td>1.00%</td><td>0.75% / 1.00% / 1.50% (by variant)</td></tr>
+        <tr><td>Variants</td><td>Single</td><td>Growth · Regular Income</td><td>Conservative · Moderate · Aggressive</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cmp-foot">*Returns as on 30-Apr-2026, from the Centricity Reckoner one-pagers (May 2026). For comparison only — not investment advice; the "best fit" depends on the client's horizon, risk appetite and liquidity needs.</div>
+    </div>
+  </div>
+
+  <!-- ===== Product selector ===== -->
+  <div class="pms-nav no-print">
+    <div class="pms-nav-head">Click a name to open its one-pager — open as many as you like</div>
+    <div class="pms-nav-grid">
+      <button type="button" class="pms-nav-item" data-name="neo"><span><b>Neo Yield Enhancer</b> <span class="muted">(Short Term)</span><span class="pms-meta">Min ₹1 Cr · Returns SI 11.48%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="phillip"><span><b>Phillip Conservative Credit Portfolio</b> <span class="muted">(Medium Term)</span><span class="pms-meta">Min ₹50 L · Returns SI 14.10%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="sundaram"><span><b>Sundaram F.I.R.S.T. Debt PMS</b> <span class="muted">(Medium–Long Term)</span><span class="pms-meta">Min ₹50 L · Returns SI 10.9%</span></span></button>
+    </div>
+    <div class="pms-nav-actions"><button type="button" class="pms-nav-clear">Collapse all</button></div>
+  </div>
+
+  <div id="pmsList" style="display:flex;flex-direction:column;gap:18px">
+
+    <div class="card pms-card" data-name="neo" data-pms="neo yield enhancer short term nbfc aaa a- liquidity quarterly 10.50 11.50 gross alpha 1500" style="padding:0;border-top:none">
+      <img src="reckoner-pms-neo-yield-enhancer.png" alt="Neo Yield Enhancer — Debt PMS Short Term, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+    <div class="card pms-card" data-name="phillip" data-pms="phillip conservative credit portfolio medium term aa secured 10 10.50 ytm vaibhav singhal monthly 102 cr growth regular income" style="padding:0;border-top:none">
+      <img src="reckoner-pms-phillip-conservative.png" alt="Phillip Conservative Credit Portfolio — Debt PMS Medium Term, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+    <div class="card pms-card" data-name="sundaram" data-pms="sundaram first f.i.r.s.t debt pms medium long term aaa bbb conservative moderate aggressive 9 10 12 ytm 78 50 lakhs 2.5 3 years duration" style="padding:0;border-top:none">
+      <img src="reckoner-pms-sundaram-first.png" alt="Sundaram F.I.R.S.T. Debt PMS — Medium–Long Term, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+  </div>
+
+  <div id="pmsNoResults" style="text-align:center;padding:30px;color:#888;font-style:italic">↑ Click a product name above to open its one-pager. You can open as many as you like.</div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>This material is intended for informational purposes only and does not constitute investment advice or a research report as defined under the SEBI (Research Analyst) Regulations, 2014. The views expressed are not tailored to any specific investor(s). Past performance is not indicative of future results. Investment products and market outlooks are subject to risks, including potential loss of principal. Investors should independently evaluate all information and consult their financial advisor before making any investment decisions. Data and information used in this post are sourced on as is basis from publicly available information and third-party reports/sites. Centricity (including its affiliates, directors, and employees) assumes no liability for any loss arising from the use of this material.</div>
+  <div style="margin-top:8px">Centricity Advisory Services Private Limited | Registered Office: 203B, 2nd Floor, Tower B, Global Business Park, DLF QE, Gurgaon, Haryana, India, 122002<br/>CIN: U67190HR2022PTC104568 | SEBI Registered Investment Adviser No. INA000018559</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+<script>
+(function(){
+  var V={
+    balanced:{w:'phillip',t:'<b>Phillip Conservative Credit</b> — the best all-round balance: high-grade credit (AAA–AA‑ ≥50%), ~10–10.5% YTM, a ₹50 L entry and redemption within 7 working days.'},
+    yield:{w:'sundaram',t:'<b>Sundaram F.I.R.S.T. (Aggressive)</b> — the highest return potential, targeting ~12% (9–13% across variants) via a wider AAA–BBB credit ladder. Higher credit risk for the extra yield.'},
+    safety:{w:'phillip',t:'<b>Phillip Conservative Credit</b> — the strongest credit posture: minimum 50% AAA–AA‑, a 30% single-issuer cap and ≥50% secured exposure within a robust risk framework.'},
+    liquidity:{w:'neo',t:'<b>Neo Yield Enhancer</b> — best for a short horizon: a ~3-month ideal hold, NIL exit load after lock-in and a 2% quarterly cashflow.'},
+    ticket:{w:'phillip',t:'<b>Phillip</b> and <b>Sundaram</b> both start at ₹50 L (vs ₹1 Cr for Neo). Phillip edges it with the most liquid redemption.'}
+  };
+  var idx={neo:1,phillip:2,sundaram:3};
+  var tbl=document.querySelector('.cmp-tbl'), ver=document.getElementById('cmpVerdict'), btns=document.querySelectorAll('.cmp-pri button');
+  if(!tbl||!ver) return;
+  function apply(p){
+    var v=V[p]||V.balanced;
+    tbl.querySelectorAll('.win').forEach(function(e){e.classList.remove('win');});
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.pri===p);});
+    var ci=idx[v.w];
+    tbl.querySelectorAll('tr').forEach(function(tr){ var c=tr.children[ci]; if(c) c.classList.add('win'); });
+    ver.innerHTML='<span class="vb">Best fit</span>'+v.t;
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ apply(b.dataset.pri); }); });
+  apply('balanced');
+  var trg=document.getElementById('cmpTrigger'), modal=document.getElementById('cmpModal'), closeb=document.getElementById('cmpClose');
+  function openM(){ if(modal){ modal.removeAttribute('hidden'); document.body.style.overflow='hidden'; } }
+  function closeM(){ if(modal){ modal.setAttribute('hidden',''); document.body.style.overflow=''; } }
+  if(trg) trg.addEventListener('click',openM);
+  if(closeb) closeb.addEventListener('click',closeM);
+  if(modal) modal.addEventListener('click',function(e){ if(e.target===modal) closeM(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeM(); });
+})();
+</script>
+</body>
+</html>

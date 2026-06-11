@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>03 · Earnings & Sensex — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  /* ============================================================
+     PREMIUM BLACK & GOLD — self-contained base layer
+     (reconstructs dashboard-style.css / replaces pastel-theme.css)
+     Palette: charcoal #0D0D0D–#151515 · muted gold #C8A45D
+     ============================================================ */
+  :root{
+    --bg:#0D0D0D; --bg-hi:#1a1a1a; --bg-lo:#0b0b0b;
+    --panel:#141414; --panel-2:#161616;
+    --gold:#C8A45D; --gold-soft:#D9BC82; --gold-bright:#E2C77E; --gold-label:#BF9C58;
+    --ink:#ECE8E1;
+    --line:rgba(200,164,93,.20);
+  }
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(135% 90% at 50% -8%, #1a1a1a 0%, #131313 40%, #0d0d0d 100%) fixed;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ---- Topbar ---- */
+  .topbar{
+    position:sticky;top:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 32px;
+    background:rgba(8,8,8,.55);
+    backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .brand{display:flex;align-items:center;gap:16px}
+  .logo{height:30px;width:auto;display:block;color:var(--gold);font-size:13px;letter-spacing:1px}
+  .brand .divider{width:1px;height:24px;background:rgba(255,255,255,.16)}
+  .brand .title{font-family:'Playfair Display',Georgia,serif;font-size:13.5px;font-weight:600;letter-spacing:2.6px;color:var(--ink);white-space:nowrap}
+  .actions{display:flex;align-items:center;gap:10px}
+  .back-btn{
+    font-family:'Playfair Display',Georgia,serif;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;
+    color:var(--gold-soft);text-decoration:none;font-weight:600;
+    border:1px solid rgba(200,164,93,.28);border-radius:20px;padding:8px 17px;
+    background:rgba(200,164,93,.06);white-space:nowrap;
+    transition:background .25s ease,border-color .25s ease,transform .25s ease;
+  }
+  .back-btn:hover{background:rgba(200,164,93,.14);border-color:rgba(200,164,93,.55);transform:translateY(-1px)}
+
+  /* ---- Footer ---- */
+  footer{
+    padding:30px 32px 46px;
+    border-top:1px solid var(--line);
+    background:linear-gradient(180deg,#0c0c0c,#080808);
+    color:rgba(236,232,225,.42);font-size:11px;line-height:1.7;text-align:center;
+  }
+  .logo-footer{height:24px;width:auto;display:block;margin:0 auto 14px;opacity:.85;color:var(--gold);font-size:12px;letter-spacing:1px}
+  footer div{max-width:1180px;margin:0 auto}
+
+  body[data-page="03-earnings"] section{padding:26px 32px;border-bottom:none}
+  .mo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .mo-head .lhs{display:flex;align-items:flex-start;gap:18px}
+  .mo-01{font-family:'Playfair Display',Georgia,serif;font-size:44px;font-weight:700;color:var(--gold);line-height:.9}
+  .mo-title{font-family:'Playfair Display',Georgia,serif;font-size:29px;font-weight:700;letter-spacing:.5px;color:var(--ink);text-transform:uppercase;line-height:1.05;margin:0}
+  .mo-sources{font-style:italic;color:rgba(236,232,225,.5);font-size:12.5px;margin-top:6px;letter-spacing:.3px}
+  .mo-divider{height:1px;background:linear-gradient(90deg,rgba(200,164,93,.4),rgba(200,164,93,.1));margin:16px 0 22px}
+
+  .ee-thesis{font-family:'Playfair Display',Georgia,serif;font-size:17px;font-style:italic;color:rgba(236,232,225,.75);line-height:1.5;margin:0 0 24px;max-width:880px}
+  .ee-thesis b{color:var(--gold-soft);font-style:normal;font-weight:700}
+
+  .ee-phases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .ee-phase{border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,.006));box-shadow:0 18px 40px -28px rgba(0,0,0,.8);padding:18px 20px;display:flex;flex-direction:column}
+  .ee-phead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}
+  .ee-era{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .ee-pill{border-radius:20px;padding:3px 12px;font-size:10px;letter-spacing:1.1px;font-weight:600;text-transform:uppercase;border:1px solid;white-space:nowrap}
+  .ee-pill.good{color:#7FB48F;border-color:rgba(127,180,143,.5);background:rgba(127,180,143,.08)}
+  .ee-pill.risk{color:#D98A6E;border-color:rgba(217,138,110,.5);background:rgba(217,138,110,.08)}
+  .ee-pill.watch{color:var(--gold-soft);border-color:rgba(200,164,93,.5);background:rgba(200,164,93,.08)}
+  .ee-big{font-family:'Playfair Display',Georgia,serif;font-size:34px;font-weight:700;color:var(--ink);line-height:1;margin-top:auto}
+  .ee-blbl{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:rgba(200,164,93,.65);margin-top:7px}
+  .ee-note{font-size:12.5px;color:rgba(236,232,225,.58);line-height:1.55;margin-top:13px}
+
+  .ee-charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+  .ee-cc{border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,.006));box-shadow:0 18px 40px -28px rgba(0,0,0,.8);padding:18px 22px 16px}
+  .ee-cch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .ee-cct{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .ee-leg{display:flex;gap:14px;font-size:10.5px;color:rgba(236,232,225,.5)}
+  .ee-leg span{display:inline-flex;align-items:center;gap:5px}
+  .ee-leg .ln{width:16px;height:2px;background:#C8A45D;display:inline-block}
+  .ee-leg .ln.dash{background:transparent;border-top:2px dashed rgba(236,232,225,.6);height:0}
+  .ee-cw{position:relative;height:230px}
+  .ee-cap{font-style:italic;color:rgba(236,232,225,.45);font-size:11.5px;margin-top:10px}
+
+  .ee-take{border:1px solid rgba(200,164,93,.3);border-left:3px solid var(--gold);border-radius:4px;background:rgba(200,164,93,.06);padding:16px 22px;margin-top:22px}
+  .ee-take .h{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+  .ee-take p{font-size:14px;color:rgba(236,232,225,.78);line-height:1.6;margin:0}
+  .ee-take p b{color:var(--ink);font-weight:700}
+  @media (max-width:980px){ .ee-phases{grid-template-columns:repeat(2,1fr)} .ee-charts{grid-template-columns:1fr} }
+
+  /* Prev / Next pager — self-contained (dashboard-style.css is not linked on this page) */
+  .page-nav{display:flex;justify-content:space-between;align-items:stretch;padding:24px 32px;gap:18px;background:transparent;border-top:1px solid rgba(200,164,93,.20)}
+  .nav-slot{flex:1;display:flex}
+  .nav-slot-left{justify-content:flex-start}
+  .nav-slot-right{justify-content:flex-end}
+  .page-nav-btn{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,.006));border:1px solid rgba(200,164,93,.20);padding:14px 22px;text-decoration:none;color:#ECE8E1;font-family:'Playfair Display',Georgia,serif;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s;min-width:260px;border-radius:4px}
+  .page-nav-btn.prev{border-left:4px solid #C8A45D}
+  .page-nav-btn.next{border-right:4px solid #C8A45D;text-align:right;justify-content:flex-end}
+  .page-nav-btn:hover{background:rgba(200,164,93,.10);box-shadow:0 10px 26px rgba(0,0,0,.5);border-color:rgba(200,164,93,.45)}
+  .page-nav-btn.prev:hover{border-left-color:#E2C77E;transform:translateX(-3px)}
+  .page-nav-btn.next:hover{border-right-color:#E2C77E;transform:translateX(3px)}
+  .nav-arrow{font-size:26px;color:#C8A45D;font-weight:bold;line-height:1}
+  .page-nav-btn:hover .nav-arrow{color:#E2C77E}
+  .nav-info{display:flex;flex-direction:column;line-height:1.2}
+  .page-nav-btn.next .nav-info{align-items:flex-end}
+  .nav-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(236,232,225,.55);font-weight:bold}
+  .nav-ttl{font-size:14px;font-weight:bold;color:#ECE8E1;margin-top:3px;letter-spacing:.3px}
+
+  /* Hover-to-zoom charts */
+  .ee-cw{cursor:zoom-in}
+  .ee-cc{transition:border-color .2s ease,box-shadow .2s ease}
+  .ee-cc:hover{border-color:rgba(200,164,93,.5)}
+  .chart-zoom{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(6,6,6,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s ease;pointer-events:none}
+  .chart-zoom.show{opacity:1;visibility:visible}
+  .chart-zoom-inner{width:min(1100px,92vw);background:linear-gradient(180deg,#161210,#0e0c0a);border:1px solid rgba(200,164,93,.35);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.7);padding:24px 30px 30px}
+  .cz-title{font-family:'Playfair Display',Georgia,serif;font-size:16px;letter-spacing:1px;text-transform:uppercase;color:#C8A45D;font-weight:700;margin-bottom:16px;text-align:center}
+  .cz-wrap{position:relative;height:min(70vh,560px)}
+</style>
+</head>
+<body class="view-mode pastel" data-page="03-earnings">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">03 · EARNINGS & SENSEX</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+  </div>
+</div>
+
+<section>
+  <div class="mo-head">
+    <div class="lhs">
+      <div class="mo-01">03</div>
+      <div>
+        <h2 class="mo-title">Do Earnings Drive the Index?</h2>
+        <div class="mo-sources">Source: Motilal Oswal · Trendlyne</div>
+      </div>
+    </div>
+  </div>
+  <div class="mo-divider"></div>
+
+  <p class="ee-thesis">Over the long run, <b>yes</b> — when companies earn more, the market follows; when they don't, it eventually corrects. The last four years tell that story in four chapters.</p>
+
+  <div class="ee-phases">
+    <div class="ee-phase">
+      <div class="ee-phead"><span class="ee-era">FY19–22</span><span class="ee-pill good">Healthy</span></div>
+      <div class="ee-big"><span contenteditable="true">10–12%</span></div>
+      <div class="ee-blbl">EPS growth / yr</div>
+      <div class="ee-note" contenteditable="true">Sensex rose steadily. P/E stable at 18–22×. Textbook healthy market.</div>
+    </div>
+    <div class="ee-phase">
+      <div class="ee-phead"><span class="ee-era">FY22–24</span><span class="ee-pill good">Bull Run</span></div>
+      <div class="ee-big"><span contenteditable="true">24%</span></div>
+      <div class="ee-blbl">EPS CAGR · best in a decade</div>
+      <div class="ee-note" contenteditable="true">Sensex 47,000 → 85,000 — earnings led the way.</div>
+    </div>
+    <div class="ee-phase">
+      <div class="ee-phead"><span class="ee-era">FY24–25</span><span class="ee-pill risk">Risky</span></div>
+      <div class="ee-big"><span contenteditable="true">~1%</span></div>
+      <div class="ee-blbl">EPS growth · very weak</div>
+      <div class="ee-note" contenteditable="true">Sensex held near 85,000 on SIP / DII flows — not fundamentals.</div>
+    </div>
+    <div class="ee-phase">
+      <div class="ee-phead"><span class="ee-era">FY26</span><span class="ee-pill good">Recovery</span></div>
+      <div class="ee-big"><span contenteditable="true">~10%</span></div>
+      <div class="ee-blbl">EPS growth · recovery</div>
+      <div class="ee-note" contenteditable="true">Growth rebounded to ~10% (Motilal Oswal). FY27 now the swing year — earnings must sustain to hold valuations.</div>
+    </div>
+  </div>
+
+  <div class="ee-charts">
+    <div class="ee-cc">
+      <div class="ee-cch"><span class="ee-cct">Sensex level vs Sensex EPS · r ≈ 0.96</span><span class="ee-leg"><span><span class="ln"></span>Sensex (level)</span><span><span class="ln dash"></span>EPS (₹)</span></span></div>
+      <div class="ee-cw"><canvas id="sensexEarnings"></canvas></div>
+      <div class="ee-cap">Index level (left axis) and EPS (right axis) move almost in lock-step — correlation ≈ 0.96. Sensex EPS rose ₹1,598 → ₹3,580 as the index went 38,673 → 71,948.</div>
+    </div>
+    <div class="ee-cc">
+      <div class="ee-cch"><span class="ee-cct">Nifty 50 level vs Nifty 50 EPS · r ≈ 0.97</span><span class="ee-leg"><span><span class="ln"></span>Nifty 50 (level)</span><span><span class="ln dash"></span>EPS (₹)</span></span></div>
+      <div class="ee-cw"><canvas id="niftyEarnings"></canvas></div>
+      <div class="ee-cap">Nifty 50 EPS climbed ₹480 → ₹1,113 while the index went 11,624 → 22,331 — correlation ≈ 0.97. FY26's price dip left EPS running slightly ahead; P/E compressed to ~20× (Trendlyne).</div>
+    </div>
+  </div>
+
+  <div class="ee-take">
+    <div class="h">What it means</div>
+    <p>Since FY24, <b>price has run ahead of earnings</b> — the gap is held up by domestic flows (SIP / DII), not profit growth. With FY26 delivering a ~10% recovery, that makes <b>FY27 the swing year</b>: earnings must keep closing the gap, or valuations correct. Large-caps (≈20× P/E) have more room than the elevated mid- and small-caps.</p>
+  </div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>This material is intended for informational purposes only and does not constitute investment advice or a research report as defined under the SEBI (Research Analyst) Regulations, 2014. The views expressed are not tailored to any specific investor(s). Past performance is not indicative of future results. Investment products and market outlooks are subject to risks, including potential loss of principal. Investors should independently evaluate all information and consult their financial advisor before making any investment decisions. Data and information used in this post are sourced on as is basis from publicly available information and third-party reports/sites. Centricity (including its affiliates, directors, and employees) assumes no liability for any loss arising from the use of this material.</div>
+  <div style="margin-top:8px">Centricity Advisory Services Private Limited | Registered Office: 203B, 2nd Floor, Tower B, Global Business Park, DLF QE, Gurgaon, Haryana, India, 122002<br/>CIN: U67190HR2022PTC104568 | SEBI Registered Investment Adviser No. INA000018559</div>
+</footer>
+
+<div id="chartZoom" class="chart-zoom"><div class="chart-zoom-inner"><div class="cz-title"></div><div class="cz-wrap"><canvas id="czCanvas"></canvas></div></div></div>
+
+<script src="dashboard-script.js"></script>
+<script>
+(function(){
+  var labels=['FY19','FY20','FY21','FY22','FY23','FY24','FY25','FY26'];
+  // Actual FY-end (31 Mar) index close vs index trailing consolidated EPS (₹). Source: NSE/BSE, Trendlyne (Jun 2026).
+  var CFG={
+    sensexEarnings:{lbl:'Sensex',title:'Sensex level vs Sensex EPS · FY19–FY26 (r ≈ 0.96)',
+      idx:[38673,29468,49509,58569,58992,73651,77415,71948],
+      eps:[1598,1527,1868,2450,2770,3202,3503,3580]},
+    niftyEarnings:{lbl:'Nifty 50',title:'Nifty 50 level vs Nifty 50 EPS · FY19–FY26 (r ≈ 0.97)',
+      idx:[11624,8598,14691,17465,17360,22327,23519,22331],
+      eps:[480,445,555,730,815,970,1065,1113]}
+  };
+  function build(el,c,big){
+    if(!el||!window.Chart) return null;
+    return new Chart(el,{type:'line',
+      data:{labels:labels,datasets:[
+        {label:c.lbl+' (level)',data:c.idx,yAxisID:'y',borderColor:'#C8A45D',backgroundColor:'rgba(200,164,93,.12)',fill:true,tension:.35,borderWidth:big?3:2,pointRadius:big?3:0,pointBackgroundColor:'#C8A45D'},
+        {label:'EPS (₹)',data:c.eps,yAxisID:'y1',borderColor:'rgba(236,232,225,.75)',borderDash:[5,4],fill:false,tension:.35,borderWidth:big?2:1.5,pointRadius:big?3:0,pointBackgroundColor:'rgba(236,232,225,.85)'}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,animation:big?{duration:300}:false,
+        plugins:{legend:{display:!!big,labels:{color:'rgba(236,232,225,.7)',font:{size:13},usePointStyle:true}},tooltip:{enabled:!!big,mode:'index',intersect:false}},
+        scales:{
+          y:{position:'left',grid:{color:'rgba(200,164,93,.08)'},border:{display:false},title:{display:!!big,text:'Index level',color:'rgba(200,164,93,.7)'},ticks:{color:'rgba(200,164,93,'+(big?'.7':'.5')+')',font:{size:big?12:9}}},
+          y1:{position:'right',grid:{display:false},border:{display:false},title:{display:!!big,text:'EPS (₹)',color:'rgba(236,232,225,.6)'},ticks:{color:'rgba(236,232,225,'+(big?'.6':'.42')+')',font:{size:big?12:9}}},
+          x:{grid:{display:false},border:{display:false},ticks:{color:'rgba(236,232,225,.45)',font:{size:big?13:10}}}}}});
+  }
+  window.addEventListener('load',function(){
+    build(document.getElementById('sensexEarnings'),CFG.sensexEarnings,false);
+    build(document.getElementById('niftyEarnings'),CFG.niftyEarnings,false);
+    var ov=document.getElementById('chartZoom'); if(!ov) return;
+    var cz=document.getElementById('czCanvas'), czt=ov.querySelector('.cz-title'), czChart=null, hideT=null;
+    Object.keys(CFG).forEach(function(id){
+      var node=document.getElementById(id); if(!node) return;
+      var wrap=node.closest('.ee-cw');
+      wrap.addEventListener('mouseenter',function(){
+        if(hideT){clearTimeout(hideT);hideT=null;}
+        czt.textContent=CFG[id].title;
+        if(czChart){czChart.destroy();czChart=null;}
+        ov.classList.add('show');
+        czChart=build(cz,CFG[id],true);
+      });
+      wrap.addEventListener('mouseleave',function(){
+        hideT=setTimeout(function(){ ov.classList.remove('show'); if(czChart){czChart.destroy();czChart=null;} },120);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

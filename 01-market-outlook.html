@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>01 · Market Outlook — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  /* ============================================================
+     PREMIUM BLACK & GOLD — self-contained base layer
+     (reconstructs dashboard-style.css / replaces pastel-theme.css)
+     Palette: charcoal #0D0D0D–#151515 · muted gold #C8A45D
+     ============================================================ */
+  :root{
+    --bg:#0D0D0D; --bg-hi:#1a1a1a; --bg-lo:#0b0b0b;
+    --panel:#141414; --panel-2:#161616;
+    --gold:#C8A45D; --gold-soft:#D9BC82; --gold-bright:#E2C77E; --gold-label:#BF9C58;
+    --ink:#ECE8E1;
+    --line:rgba(200,164,93,.20);
+  }
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(135% 90% at 50% -8%, #1a1a1a 0%, #131313 40%, #0d0d0d 100%) fixed;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ---- Topbar ---- */
+  .topbar{
+    position:sticky;top:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 32px;
+    background:rgba(8,8,8,.55);
+    backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .brand{display:flex;align-items:center;gap:16px}
+  .logo{height:30px;width:auto;display:block;color:var(--gold);font-size:13px;letter-spacing:1px}
+  .brand .divider{width:1px;height:24px;background:rgba(255,255,255,.16)}
+  .brand .title{font-family:'Playfair Display',Georgia,serif;font-size:13.5px;font-weight:600;letter-spacing:2.6px;color:var(--ink);white-space:nowrap}
+  .actions{display:flex;align-items:center;gap:10px}
+  .back-btn{
+    font-family:'Playfair Display',Georgia,serif;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;
+    color:var(--gold-soft);text-decoration:none;font-weight:600;
+    border:1px solid rgba(200,164,93,.28);border-radius:20px;padding:8px 17px;
+    background:rgba(200,164,93,.06);white-space:nowrap;
+    transition:background .25s ease,border-color .25s ease,transform .25s ease;
+  }
+  .back-btn:hover{background:rgba(200,164,93,.14);border-color:rgba(200,164,93,.55);transform:translateY(-1px)}
+
+  /* ---- Footer ---- */
+  footer{
+    padding:30px 32px 46px;
+    border-top:1px solid var(--line);
+    background:linear-gradient(180deg,#0c0c0c,#080808);
+    color:rgba(236,232,225,.42);font-size:11px;line-height:1.7;text-align:center;
+  }
+  .logo-footer{height:24px;width:auto;display:block;margin:0 auto 14px;opacity:.85;color:var(--gold);font-size:12px;letter-spacing:1px}
+  footer div{max-width:1180px;margin:0 auto}
+
+  body[data-page="01-market-outlook"] section{padding:26px 32px;border-bottom:none}
+  .mo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .mo-head .lhs{display:flex;align-items:flex-start;gap:18px}
+  .mo-01{font-family:'Playfair Display',Georgia,serif;font-size:44px;font-weight:700;color:var(--gold);line-height:.9}
+  .mo-title{font-family:'Playfair Display',Georgia,serif;font-size:29px;font-weight:700;letter-spacing:.5px;color:var(--ink);text-transform:uppercase;line-height:1.05;margin:0}
+  .mo-sources{font-style:italic;color:rgba(236,232,225,.5);font-size:12.5px;margin-top:6px;letter-spacing:.3px}
+  .mo-rhs{text-align:right;white-space:nowrap}
+  .mo-live{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(200,164,93,.45);border-radius:20px;padding:4px 13px;color:var(--gold-soft);font-size:11px;letter-spacing:1.5px;font-weight:600}
+  .mo-live .dot{width:7px;height:7px;border-radius:50%;background:#7FB48F;box-shadow:0 0 0 3px rgba(127,180,143,.18)}
+  .mo-updated{font-style:italic;color:rgba(236,232,225,.42);font-size:12px;margin-top:10px}
+  .mo-divider{height:1px;background:linear-gradient(90deg,rgba(200,164,93,.4),rgba(200,164,93,.1));margin:16px 0 22px}
+
+  .mo-main{display:grid;grid-template-columns:minmax(290px,0.92fr) 2fr;gap:18px;align-items:stretch}
+  .mo-hero{border:1px solid var(--line);border-radius:5px;background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,.006));padding:22px 24px 20px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(255,255,255,.02) inset, 0 18px 40px -28px rgba(0,0,0,.8)}
+  .mo-hrow{display:flex;justify-content:space-between;align-items:baseline}
+  .mo-hlbl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-label);font-weight:600}
+  .mo-hsub{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(236,232,225,.4)}
+  .mo-big{font-family:'Playfair Display',Georgia,serif;font-size:62px;font-weight:700;color:var(--ink);line-height:1;margin:14px 0 4px;letter-spacing:.5px}
+  .mo-today{font-size:14px;font-weight:700;font-style:italic}
+  .mo-today .lab{color:rgba(236,232,225,.45);font-weight:400;font-style:normal;margin-left:6px}
+  .mo-hlh{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+  .mo-chartwrap{position:relative;height:150px;margin:6px 0 8px}
+  .mo-foot{margin-top:auto}
+  .mo-mom{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;margin-top:14px}
+  .mo-mom .ar{font-size:10px}
+  .mo-mom .pv{color:rgba(236,232,225,.45);font-weight:400}
+  .mo-range{position:relative;height:3px;background:rgba(200,164,93,.16);border-radius:3px;margin:14px 0 6px}
+  .mo-range .fill{position:absolute;left:0;top:0;height:3px;border-radius:3px;background:#D98A6E}
+  .mo-range .rk{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--gold-bright);border:2px solid #141414;top:-4px}
+  .mo-rends{display:flex;justify-content:space-between;font-size:11px;color:rgba(236,232,225,.4)}
+
+  .mo-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(200,164,93,.2);border:1px solid var(--line);border-radius:5px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(0,0,0,.8)}
+  .mo-kpi{background:var(--panel);padding:15px 18px 14px;display:flex;flex-direction:column}
+  .mo-klbl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-label);font-weight:600}
+  .mo-kval{font-family:'Playfair Display',Georgia,serif;font-size:31px;font-weight:600;color:var(--ink);line-height:1;margin-top:7px}
+  .mo-kval small{font-size:14px;color:rgba(236,232,225,.55)}
+  .mo-bar{display:none}
+  .mo-bar .seg{position:absolute;height:2px;top:0;border-radius:2px}
+  .mo-bar .knob{position:absolute;width:7px;height:7px;border-radius:50%;top:-2.5px}
+  .mo-delta{font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;margin-top:auto}
+  .mo-delta .ar{font-size:9px}
+  .mo-delta .pv{color:rgba(236,232,225,.45);font-weight:400}
+  .mo-delta .mo-per{font-size:9.5px;color:rgba(200,164,93,.7);font-weight:600;letter-spacing:.4px}
+  .mo-proj{display:none}
+  .mo-projx{font-size:12px;color:rgba(236,232,225,.5);display:flex;align-items:center;gap:6px;margin-top:auto}
+  .mo-projx .ar{font-size:9px;color:var(--gold-label)}
+  .up{color:#7FB48F}.down{color:#D98A6E}.flat{color:var(--gold)}
+  .seg.up{background:#7FB48F}.seg.down{background:#D98A6E}
+  .knob.up{background:#7FB48F}.knob.down{background:#D98A6E}.knob.flat{background:var(--gold)}
+
+  .mo-leg{background:var(--panel);padding:15px 18px}
+  .mo-leg .h{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:11px}
+  .mo-leg .r{display:flex;align-items:center;gap:9px;font-size:12px;color:rgba(236,232,225,.7);margin:7px 0}
+  .mo-leg .r .g{font-size:10px;width:12px;text-align:center}
+  .mo-leg .stamp{font-style:italic;color:rgba(236,232,225,.32);font-size:11px;margin-top:12px}
+  @media (max-width:980px){ .mo-main{grid-template-columns:1fr} .mo-kpis{grid-template-columns:repeat(2,1fr)} }
+
+  .mo-dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:2px}
+  .mo-dcard{border:1px solid var(--line);border-radius:5px;background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,.006));padding:19px 22px;display:flex;flex-direction:column;box-shadow:0 18px 40px -30px rgba(0,0,0,.8)}
+  .mo-dtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+  .mo-dtl{display:flex;align-items:baseline;gap:11px}
+  .mo-dnum{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:700;color:var(--gold)}
+  .mo-dcat{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(236,232,225,.42);font-weight:600}
+  .mo-pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:3px 12px;font-size:10.5px;letter-spacing:1.2px;font-weight:600;text-transform:uppercase;border:1px solid}
+  .mo-pill .pi{font-size:8px}
+  .mo-pill.watch{color:var(--gold-soft);border-color:rgba(200,164,93,.5)}
+  .mo-pill.head{color:#D98A6E;border-color:rgba(217,138,110,.5)}
+  .mo-pill.tail{color:#7FB48F;border-color:rgba(127,180,143,.5)}
+  .mo-dtitle{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;color:var(--ink);margin:0 0 9px;line-height:1.15}
+  .mo-ddesc{font-size:13.5px;color:rgba(236,232,225,.58);line-height:1.6;margin:0 0 16px}
+  .mo-dhr{height:1px;background:rgba(200,164,93,.14);margin-top:auto;margin-bottom:13px}
+  .mo-dbot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .mo-tags{display:flex;gap:8px;flex-wrap:wrap}
+  .mo-tag{font-size:11px;color:rgba(236,232,225,.6);border:1px solid rgba(200,164,93,.25);border-radius:4px;padding:4px 10px}
+  .mo-impact{display:flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:1.5px;color:rgba(236,232,225,.4);text-transform:uppercase;white-space:nowrap}
+  .mo-dots{display:inline-flex;gap:4px}
+  .mo-dots i{width:6px;height:6px;border-radius:50%;background:rgba(200,164,93,.25)}
+  .mo-dots i.on{background:var(--gold)}
+  @media (max-width:1100px){ .mo-dgrid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:680px){ .mo-dgrid{grid-template-columns:1fr} }
+
+  .mo-owrap{border:1px solid var(--line);border-radius:5px;display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.018),rgba(255,255,255,.004));box-shadow:0 18px 40px -30px rgba(0,0,0,.8)}
+  .mo-ocol{padding:18px 26px 22px}
+  .mo-ocol:not(:last-child){border-right:1px solid rgba(200,164,93,.14)}
+  .mo-ochead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .mo-octl{display:flex;align-items:baseline;gap:12px}
+  .mo-onum{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700;color:var(--gold)}
+  .mo-olbl{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--ink);font-weight:600}
+  .mo-opill{border-radius:20px;padding:4px 13px;font-size:10px;letter-spacing:1.3px;font-weight:600;text-transform:uppercase;border:1px solid;white-space:nowrap}
+  .mo-opill.good{color:#7FB48F;border-color:rgba(127,180,143,.5)}
+  .mo-opill.neutral{color:var(--gold-soft);border-color:rgba(200,164,93,.5)}
+  .mo-opill.event{color:#D98A6E;border-color:rgba(217,138,110,.5)}
+  .mo-opoint{display:flex;gap:14px;padding:13px 0}
+  .mo-opoint + .mo-opoint{border-top:1px solid rgba(200,164,93,.1)}
+  .mo-opnum{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:12px;color:var(--gold);font-weight:700;flex:0 0 16px;padding-top:2px}
+  .mo-optxt{font-size:13.5px;color:rgba(236,232,225,.62);line-height:1.6}
+  .mo-optxt b{color:var(--ink);font-weight:700}
+  .mo-optxt i{font-style:italic;font-weight:700}
+  @media (max-width:980px){ .mo-owrap{grid-template-columns:1fr} .mo-ocol:not(:last-child){border-right:none;border-bottom:1px solid rgba(200,164,93,.14)} }
+
+  /* Prev / Next pager — self-contained (dashboard-style.css is not linked on this page) */
+  .page-nav{display:flex;justify-content:space-between;align-items:stretch;padding:24px 32px;gap:18px;background:transparent;border-top:1px solid rgba(200,164,93,.20)}
+  .nav-slot{flex:1;display:flex}
+  .nav-slot-left{justify-content:flex-start}
+  .nav-slot-right{justify-content:flex-end}
+  .page-nav-btn{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,.006));border:1px solid rgba(200,164,93,.20);padding:14px 22px;text-decoration:none;color:#ECE8E1;font-family:'Playfair Display',Georgia,serif;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s;min-width:260px;border-radius:4px}
+  .page-nav-btn.prev{border-left:4px solid #C8A45D}
+  .page-nav-btn.next{border-right:4px solid #C8A45D;text-align:right;justify-content:flex-end}
+  .page-nav-btn:hover{background:rgba(200,164,93,.10);box-shadow:0 10px 26px rgba(0,0,0,.5);border-color:rgba(200,164,93,.45)}
+  .page-nav-btn.prev:hover{border-left-color:#E2C77E;transform:translateX(-3px)}
+  .page-nav-btn.next:hover{border-right-color:#E2C77E;transform:translateX(3px)}
+  .nav-arrow{font-size:26px;color:#C8A45D;font-weight:bold;line-height:1}
+  .page-nav-btn:hover .nav-arrow{color:#E2C77E}
+  .nav-info{display:flex;flex-direction:column;line-height:1.2}
+  .page-nav-btn.next .nav-info{align-items:flex-end}
+  .nav-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(236,232,225,.55);font-weight:bold}
+  .nav-ttl{font-size:14px;font-weight:bold;color:#ECE8E1;margin-top:3px;letter-spacing:.3px}
+</style>
+</head>
+<body class="view-mode pastel" data-page="01-market-outlook">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">01 · MARKET OUTLOOK</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+  </div>
+</div>
+
+<section>
+  <div class="mo-head">
+    <div class="lhs">
+      <div class="mo-01">01</div>
+      <div>
+        <h2 class="mo-title">Market Outlook &amp; Macro Snapshot</h2>
+        <div class="mo-sources">Sources: AMFI · RBI · SEBI · APMI · Mint · Financial Express</div>
+      </div>
+    </div>
+  </div>
+  <div class="mo-divider"></div>
+
+  <div class="mo-main">
+
+    <!-- ===== NIFTY HERO ===== -->
+    <div class="mo-hero">
+      <div class="mo-hrow"><span class="mo-hlbl">Nifty 50</span><span class="mo-hsub">Benchmark Index</span></div>
+      <div class="mo-big"><span contenteditable="true">23,123</span></div>
+      <div class="mo-today"><span class="down">−1.04%</span><span class="lab">8 Jun close</span></div>
+      <div class="mo-hlh"><span class="mo-hsub">1-Month · Daily Close</span><span class="mo-hsub">H 24,032 · L 23,123</span></div>
+      <div class="mo-chartwrap"><canvas id="niftyChart"></canvas></div>
+      <div class="mo-foot">
+        <div class="mo-mom"><span class="ar down">▼</span><span class="down">693</span><span class="pv">vs 23,816 · 1 month ago (11 May)</span></div>
+        <div class="mo-range"><span class="fill" style="width:4%"></span><span class="rk" style="left:4%"></span></div>
+        <div class="mo-rends"><span>23,123 · 1-mo low</span><span>24,032 · 1-mo high</span></div>
+      </div>
+    </div>
+
+    <!-- ===== KPI GRID ===== -->
+    <div class="mo-kpis">
+      <div class="mo-kpi" data-mom><div class="mo-klbl">10Y G-Sec</div><div class="mo-kval"><span class="cur" contenteditable="true">7.00</span><small>%</small></div><div class="mo-bar"></div><div class="mo-delta"><span class="slot"></span><span class="pv">prev <span class="prev" contenteditable="true">7.10</span>%</span></div></div>
+      <div class="mo-kpi" data-mom><div class="mo-klbl">CPI</div><div class="mo-kval"><span class="cur" contenteditable="true">3.48</span><small>%</small></div><div class="mo-bar"></div><div class="mo-delta"><span class="slot"></span><span class="pv">prev <span class="prev" contenteditable="true">3.40</span>%</span></div></div>
+      <div class="mo-kpi"><div class="mo-klbl">Repo Rate</div><div class="mo-kval"><span contenteditable="true">5.25</span><small>%</small></div><div class="mo-bar"><span class="knob flat" style="left:50%"></span></div><div class="mo-delta"><span class="pv">prev <span contenteditable="true">5.25</span>% · Neutral</span></div></div>
+      <div class="mo-kpi"><div class="mo-klbl">GDP (FY27)</div><div class="mo-kval"><span contenteditable="true">6.9</span><small>%</small></div><div class="mo-proj">Projection</div><div class="mo-projx"><span class="ar">◇</span><span>proj · RBI projection</span></div></div>
+      <div class="mo-kpi" data-mom><div class="mo-klbl">Forex Res.</div><div class="mo-kval"><small>$</small><span class="cur" contenteditable="true">682</span><small>B</small></div><div class="mo-bar"></div><div class="mo-delta"><span class="slot"></span><span class="pv">prev $<span class="prev" contenteditable="true">681</span>B</span></div></div>
+      <div class="mo-kpi" data-mom><div class="mo-klbl">Mfg PMI</div><div class="mo-kval"><span class="cur" contenteditable="true">55.0</span></div><div class="mo-bar"></div><div class="mo-delta"><span class="slot"></span><span class="pv">prev <span class="prev" contenteditable="true">54.7</span></span></div></div>
+      <div class="mo-kpi" data-mom><div class="mo-klbl">GST (May)</div><div class="mo-kval"><small>₹</small><span class="cur" contenteditable="true">1.94</span><small>L Cr</small></div><div class="mo-bar"></div><div class="mo-delta"><span class="slot"></span><span class="pv">prev ₹<span class="prev" contenteditable="true">2.37</span>L</span></div></div>
+      <div class="mo-kpi" data-mom data-period="YoY"><div class="mo-klbl">Per Capita</div><div class="mo-kval"><small>₹</small><span class="cur" contenteditable="true">2.65</span><small>L</small></div><div class="mo-bar"></div><div class="mo-delta"><span class="slot"></span><span class="pv">prev ₹<span class="prev" contenteditable="true">2.52</span>L</span></div></div>
+      <div class="mo-kpi" data-mom><div class="mo-klbl">Brent Crude</div><div class="mo-kval"><small>$</small><span class="cur" contenteditable="true">96.18</span></div><div class="mo-bar"></div><div class="mo-delta"><span class="slot"></span><span class="pv">prev $<span class="prev" contenteditable="true">106.50</span></span></div></div>
+      <div class="mo-kpi" data-mom><div class="mo-klbl">Gold 24K</div><div class="mo-kval"><small>₹</small><span class="cur" contenteditable="true">1.53</span><small>L</small></div><div class="mo-bar"></div><div class="mo-delta"><span class="slot"></span><span class="pv">prev ₹<span class="prev" contenteditable="true">1.52</span>L</span></div></div>
+      <div class="mo-kpi" data-mom><div class="mo-klbl">Silver</div><div class="mo-kval"><small>₹</small><span class="cur" contenteditable="true">2.65</span><small>L</small></div><div class="mo-bar"></div><div class="mo-delta"><span class="slot"></span><span class="pv">prev ₹<span class="prev" contenteditable="true">2.60</span>L</span></div></div>
+      <div class="mo-kpi" data-mom><div class="mo-klbl">Services PMI</div><div class="mo-kval"><span class="cur" contenteditable="true">59.8</span></div><div class="mo-bar"></div><div class="mo-delta"><span class="slot"></span><span class="pv">prev <span class="prev" contenteditable="true">58.8</span></span></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="mo-head">
+    <div class="lhs">
+      <div class="mo-01">02</div>
+      <div>
+        <h2 class="mo-title">Geopolitical &amp; Macro Drivers</h2>
+        <div class="mo-sources">Qualitative forces shaping near-term positioning</div>
+      </div>
+    </div>
+  </div>
+  <div class="mo-divider"></div>
+
+  <div class="mo-dgrid">
+
+    <div class="mo-dcard">
+      <div class="mo-dtop"><div class="mo-dtl"><span class="mo-dnum">01</span><span class="mo-dcat">Trade</span></div><span class="mo-pill watch"><span class="pi">◆</span>Watch</span></div>
+      <div class="mo-dtitle" contenteditable="true">India–US Trade Talks</div>
+      <div class="mo-ddesc" contenteditable="true">Ongoing dialogue around tariffs and tech transfer; outcome remains pivotal for IT services and pharma exports.</div>
+      <div class="mo-dhr"></div>
+      <div class="mo-dbot"><div class="mo-tags"><span class="mo-tag">IT Services</span><span class="mo-tag">Pharma</span></div><div class="mo-impact">Impact <span class="mo-dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></div></div>
+    </div>
+
+    <div class="mo-dcard">
+      <div class="mo-dtop"><div class="mo-dtl"><span class="mo-dnum">02</span><span class="mo-dcat">Climate</span></div><span class="mo-pill head"><span class="pi">▼</span>Headwind</span></div>
+      <div class="mo-dtitle" contenteditable="true">Weak Monsoon Outlook (El Niño)</div>
+      <div class="mo-ddesc" contenteditable="true">Below-normal monsoon probability flagged. Watch rural consumption, agri inputs, FMCG rural mix.</div>
+      <div class="mo-dhr"></div>
+      <div class="mo-dbot"><div class="mo-tags"><span class="mo-tag">FMCG</span><span class="mo-tag">Agri</span><span class="mo-tag">Rural</span></div><div class="mo-impact">Impact <span class="mo-dots"><i class="on"></i><i class="on"></i><i></i></span></div></div>
+    </div>
+
+    <div class="mo-dcard">
+      <div class="mo-dtop"><div class="mo-dtl"><span class="mo-dnum">03</span><span class="mo-dcat">Trade</span></div><span class="mo-pill tail"><span class="pi">▲</span>Tailwind</span></div>
+      <div class="mo-dtitle" contenteditable="true">India–EU FTA</div>
+      <div class="mo-ddesc" contenteditable="true">“Mother of all deals” — auto, dairy, IP at the center. Potential medium-term tailwind for export-led manufacturing.</div>
+      <div class="mo-dhr"></div>
+      <div class="mo-dbot"><div class="mo-tags"><span class="mo-tag">Auto</span><span class="mo-tag">Dairy</span><span class="mo-tag">Mfg</span></div><div class="mo-impact">Impact <span class="mo-dots"><i class="on"></i><i class="on"></i><i></i></span></div></div>
+    </div>
+
+    <div class="mo-dcard">
+      <div class="mo-dtop"><div class="mo-dtl"><span class="mo-dnum">04</span><span class="mo-dcat">Commodities</span></div><span class="mo-pill head"><span class="pi">▼</span>Headwind</span></div>
+      <div class="mo-dtitle" contenteditable="true">Middle East / Oil Risk</div>
+      <div class="mo-ddesc" contenteditable="true">Fragile ceasefire keeps crude event-driven. Every $10 move on Brent is a meaningful CAD / inflation lever for India.</div>
+      <div class="mo-dhr"></div>
+      <div class="mo-dbot"><div class="mo-tags"><span class="mo-tag">Energy</span><span class="mo-tag">OMCs</span><span class="mo-tag">CAD</span></div><div class="mo-impact">Impact <span class="mo-dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></div></div>
+    </div>
+
+    <div class="mo-dcard">
+      <div class="mo-dtop"><div class="mo-dtl"><span class="mo-dnum">05</span><span class="mo-dcat">Flows</span></div><span class="mo-pill watch"><span class="pi">◆</span>Watch</span></div>
+      <div class="mo-dtitle" contenteditable="true">FII Outflows &amp; Rupee</div>
+      <div class="mo-ddesc" contenteditable="true">FII selling pressure persists; DII and SIP flows offsetting. Rupee tracking dollar strength.</div>
+      <div class="mo-dhr"></div>
+      <div class="mo-dbot"><div class="mo-tags"><span class="mo-tag">Equities</span><span class="mo-tag">INR</span><span class="mo-tag">Banks</span></div><div class="mo-impact">Impact <span class="mo-dots"><i class="on"></i><i class="on"></i><i></i></span></div></div>
+    </div>
+
+    <div class="mo-dcard">
+      <div class="mo-dtop"><div class="mo-dtl"><span class="mo-dnum">06</span><span class="mo-dcat">Policy</span></div><span class="mo-pill tail"><span class="pi">▲</span>Tailwind</span></div>
+      <div class="mo-dtitle" contenteditable="true">Defense Spending Surge</div>
+      <div class="mo-ddesc" contenteditable="true">India–Pakistan stand-off aftermath driving defense capex. Listed defense PSUs in focus.</div>
+      <div class="mo-dhr"></div>
+      <div class="mo-dbot"><div class="mo-tags"><span class="mo-tag">Defense</span><span class="mo-tag">Capex</span></div><div class="mo-impact">Impact <span class="mo-dots"><i class="on"></i><i class="on"></i><i></i></span></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="mo-head">
+    <div class="lhs">
+      <div class="mo-01">03</div>
+      <div>
+        <h2 class="mo-title">Outlook by Asset Class</h2>
+        <div class="mo-sources">Positioning notes across equity, debt &amp; commodities</div>
+      </div>
+    </div>
+  </div>
+  <div class="mo-divider"></div>
+
+  <div class="mo-owrap">
+    <div class="mo-ocol">
+      <div class="mo-ochead"><div class="mo-octl"><span class="mo-onum">01</span><span class="mo-olbl">Equity</span></div><span class="mo-opill good">Constructive</span></div>
+      <div class="mo-opoint"><span class="mo-opnum">01</span><span class="mo-optxt" contenteditable="true">DII &amp; domestic retail SIP flows continue to offset FII outflows.</span></div>
+      <div class="mo-opoint"><span class="mo-opnum">02</span><span class="mo-optxt" contenteditable="true">Large- and small-cap valuations normalizing.</span></div>
+      <div class="mo-opoint"><span class="mo-opnum">03</span><span class="mo-optxt" contenteditable="true">Selective: financials (sentiment-driven P/E compression) and industrials (capex tailwind).</span></div>
+      <div class="mo-opoint"><span class="mo-opnum">04</span><span class="mo-optxt" contenteditable="true">Earnings growth is the swing factor for the next leg.</span></div>
+    </div>
+    <div class="mo-ocol">
+      <div class="mo-ochead"><div class="mo-octl"><span class="mo-onum">02</span><span class="mo-olbl">Debt</span></div><span class="mo-opill neutral">Steep Curve</span></div>
+      <div class="mo-opoint"><span class="mo-opnum">01</span><span class="mo-optxt" contenteditable="true">Curve stays steep — short rates stable post RBI's neutral pause.</span></div>
+      <div class="mo-opoint"><span class="mo-opnum">02</span><span class="mo-optxt" contenteditable="true">Long-end yields sticky on inflation and fiscal worries.</span></div>
+      <div class="mo-opoint"><span class="mo-opnum">03</span><span class="mo-optxt" contenteditable="true">Curve expected to remain steep at the ends.</span></div>
+      <div class="mo-opoint"><span class="mo-opnum">04</span><span class="mo-optxt" contenteditable="true">Globally elevated yields keep volatility alive.</span></div>
+    </div>
+    <div class="mo-ocol">
+      <div class="mo-ochead"><div class="mo-octl"><span class="mo-onum">03</span><span class="mo-olbl">Commodities</span></div><span class="mo-opill event">Event-Driven</span></div>
+      <div class="mo-opoint"><span class="mo-opnum">01</span><span class="mo-optxt" contenteditable="true"><b>Crude</b> <i class="up">~$96/bbl</i> — Brent up ~5% from late-May as the Strait of Hormuz supply-risk premium crept back despite intermittent US–Iran progress; still event-driven, CAD / inflation lever active.</span></div>
+      <div class="mo-opoint"><span class="mo-opnum">02</span><span class="mo-optxt" contenteditable="true"><b>Gold</b> <i class="down">₹1.53L /10g</i> — Eased from ₹1.56L as risk appetite firmed; hedge bid intact, central-bank demand (China-led) underpins medium-term upside.</span></div>
+      <div class="mo-opoint"><span class="mo-opnum">03</span><span class="mo-optxt" contenteditable="true"><b>Silver</b> <i class="down">₹2.65L /kg</i> — Softer on the week; weak global-growth drag offset by industrial demand.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>This material is intended for informational purposes only and does not constitute investment advice or a research report as defined under the SEBI (Research Analyst) Regulations, 2014. The views expressed are not tailored to any specific investor(s). Past performance is not indicative of future results. Investment products and market outlooks are subject to risks, including potential loss of principal. Investors should independently evaluate all information and consult their financial advisor before making any investment decisions. Data and information used in this post are sourced on as is basis from publicly available information and third-party reports/sites. Centricity (including its affiliates, directors, and employees) assumes no liability for any loss arising from the use of this material.</div>
+  <div style="margin-top:8px">Centricity Advisory Services Private Limited | Registered Office: 203B, 2nd Floor, Tower B, Global Business Park, DLF QE, Gurgaon, Haryana, India, 122002<br/>CIN: U67190HR2022PTC104568 | SEBI Registered Investment Adviser No. INA000018559</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+<script>
+/* Real Nifty 50 daily closes, 8 May – 5 Jun 2026 (source: EquityPandit historical data) */
+(function(){
+  var labels=['11 May','12 May','13 May','14 May','15 May','18 May','19 May','20 May','21 May','22 May','25 May','26 May','27 May','29 May','01 Jun','02 Jun','03 Jun','04 Jun','05 Jun','08 Jun'];
+  var data=[23815.85,23379.55,23412.60,23689.60,23643.50,23649.95,23618.00,23659.00,23654.70,23719.30,24031.70,23913.70,23907.15,23547.75,23382.60,23483.55,23405.60,23416.55,23366.70,23123.00];
+  var showX={'12 May':1,'20 May':1,'29 May':1,'08 Jun':1};
+  function draw(){
+    var el=document.getElementById('niftyChart'); if(!el||!window.Chart) return;
+    var pr=data.map(function(_,i){return i===data.length-1?4:0;});
+    var refLine={id:'ref',afterDraw:function(c){var y=c.scales.y,a=c.chartArea,ctx=c.ctx;var yy=y.getPixelForValue(23815.85);ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(200,164,93,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.left,yy);ctx.lineTo(a.right,yy);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(236,232,225,.45)';ctx.font='10px Cambria';ctx.textAlign='right';ctx.fillText('11 May · 23,816',a.right-2,yy-5);ctx.restore();}};
+    new Chart(el,{type:'line',data:{labels:labels,datasets:[{data:data,borderColor:'#C8A45D',borderWidth:2,fill:true,backgroundColor:'rgba(200,164,93,.12)',tension:.25,pointRadius:pr,pointBackgroundColor:'#E2C77E',pointBorderColor:'#141414',pointBorderWidth:2}]},
+      options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:14,right:4}},
+        plugins:{legend:{display:false},tooltip:{enabled:false}},
+        scales:{y:{display:false,min:23000,max:24150},
+          x:{grid:{display:false},border:{display:false},ticks:{color:'rgba(236,232,225,.42)',font:{size:10},maxRotation:0,autoSkip:false,callback:function(v){var l=this.getLabelForValue(v);return showX[l]?l:'';}}}}},
+      plugins:[refLine]});
+  }
+  window.addEventListener('load',draw);
+})();
+/* Month-on-month delta + mini-bar on each KPI tile */
+(function(){
+  function num(el){if(!el)return NaN;return parseFloat(el.textContent.replace(/,/g,'').replace(/[^0-9.\-]/g,''));}
+  function dec(el){var m=el.textContent.replace(/,/g,'').match(/\.(\d+)/);return m?m[1].length:0;}
+  function fmt(n,d){return n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function compute(){
+    document.querySelectorAll('.mo-kpi[data-mom]').forEach(function(k){
+      var cur=k.querySelector('.cur'),prev=k.querySelector('.prev'),slot=k.querySelector('.slot'),bar=k.querySelector('.mo-bar');
+      if(!cur||!prev||!slot)return;
+      var c=num(cur),p=num(prev);if(isNaN(c)||isNaN(p))return;
+      var d=c-p,dd=dec(cur),eps=Math.pow(10,-dd)/2,cls,arr,txt;
+      if(Math.abs(d)<eps){cls='flat';arr='◇';txt='unch';}
+      else if(d>0){cls='up';arr='▲';txt=fmt(Math.abs(d),dd);}
+      else{cls='down';arr='▼';txt=fmt(Math.abs(d),dd);}
+      slot.className='slot '+cls;
+      slot.innerHTML='<span class="ar">'+arr+'</span> <span>'+txt+'</span>';
+      var per=k.querySelector('.mo-per');
+      if(!per){per=document.createElement('span');per.className='mo-per';k.querySelector('.mo-delta').insertBefore(per,k.querySelector('.pv'));}
+      per.textContent=(cls==='flat')?'':(k.dataset.period||'MoM');
+      if(bar){
+        if(cls==='up') bar.innerHTML='<span class="seg up" style="left:50%;width:28%"></span><span class="knob up" style="left:78%"></span>';
+        else if(cls==='down') bar.innerHTML='<span class="seg down" style="left:22%;width:28%"></span><span class="knob down" style="left:22%"></span>';
+        else bar.innerHTML='<span class="knob flat" style="left:50%"></span>';
+      }
+    });
+  }
+  window.addEventListener('load',compute);
+  document.addEventListener('input',function(e){if(e.target&&e.target.closest&&e.target.closest('.mo-kpi[data-mom]'))compute();});
+})();
+</script>
+</body>
+</html>

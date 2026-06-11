@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>13 · Cat II Equity AIFs — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+<style>
+  body[data-page="13-cat2-equity-aifs"] .cmp-head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin:18px 0 10px}
+  body[data-page="13-cat2-equity-aifs"] .cmp-head-row .section-head{margin:0}
+  body[data-page="13-cat2-equity-aifs"] .cmp-tile{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;max-width:400px;text-align:left;margin:0;background:linear-gradient(135deg,#D2AA72,#B0884F);border:none;border-radius:7px;padding:18px 26px;cursor:pointer;font-family:inherit;box-shadow:0 4px 18px rgba(189,149,104,.3);transition:filter .2s,box-shadow .2s,transform .2s}
+  body[data-page="13-cat2-equity-aifs"] .cmp-tile:hover{filter:brightness(1.06);box-shadow:0 10px 28px rgba(189,149,104,.45);transform:translateY(-2px)}
+  body[data-page="13-cat2-equity-aifs"] .cmp-tile-lhs{display:flex;flex-direction:column;gap:5px}
+  body[data-page="13-cat2-equity-aifs"] .cmp-tile-eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(26,18,8,.6);font-weight:700}
+  body[data-page="13-cat2-equity-aifs"] .cmp-tile-t{font-size:18px;color:#1A1208;font-weight:700;letter-spacing:.2px}
+  body[data-page="13-cat2-equity-aifs"] .cmp-tile-arrow{color:#1A1208;font-size:24px;font-weight:700;line-height:1}
+  body[data-page="13-cat2-equity-aifs"] .cmp-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;background:rgba(6,6,6,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:24px}
+  body[data-page="13-cat2-equity-aifs"] .cmp-modal[hidden]{display:none}
+  body[data-page="13-cat2-equity-aifs"] .cmp-modal-inner{position:relative;width:min(1100px,97vw);max-height:none;background:linear-gradient(180deg,#16120E,#0E0C0A);border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.7);padding:26px 28px 24px}
+  body[data-page="13-cat2-equity-aifs"] .cmp-close{position:absolute;top:14px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-mid);background:transparent;color:var(--text-2);font-size:20px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+  body[data-page="13-cat2-equity-aifs"] .cmp-close:hover{background:var(--gold);color:#1A1208;border-color:transparent}
+  body[data-page="13-cat2-equity-aifs"] .cmp-modal-title{font-size:20px;font-weight:700;color:var(--cream);margin-bottom:4px;padding-right:36px}
+  body[data-page="13-cat2-equity-aifs"] .cmp-sub{color:var(--text-3);font-size:12.5px;font-style:italic;margin-bottom:14px}
+  body[data-page="13-cat2-equity-aifs"] .cmp-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  body[data-page="13-cat2-equity-aifs"] .cmp-pick .pk{font-family:inherit;font-size:12px;color:var(--text-2);background:transparent;border:1px solid var(--line-mid);border-radius:6px;padding:7px 13px;cursor:pointer;transition:background .2s,border-color .2s,color .2s,opacity .2s}
+  body[data-page="13-cat2-equity-aifs"] .cmp-pick .pk:hover{border-color:var(--gold);color:var(--gold-light)}
+  body[data-page="13-cat2-equity-aifs"] .cmp-pick .pk.sel{background:rgba(189,149,104,.14);border-color:var(--gold);color:var(--cream);font-weight:600}
+  body[data-page="13-cat2-equity-aifs"] .cmp-pick .pk.dim{opacity:.38;pointer-events:none}
+  body[data-page="13-cat2-equity-aifs"] .cmp-pick .pkx{color:var(--gold-light);margin-left:6px;font-weight:700}
+  body[data-page="13-cat2-equity-aifs"] .cmp-pri{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  body[data-page="13-cat2-equity-aifs"] .cmp-pri button{font-family:inherit;font-size:12px;letter-spacing:.4px;color:var(--text-2);background:transparent;border:1px solid var(--line-mid);border-radius:20px;padding:7px 15px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+  body[data-page="13-cat2-equity-aifs"] .cmp-pri button:hover{border-color:var(--gold);color:var(--gold-light)}
+  body[data-page="13-cat2-equity-aifs"] .cmp-pri button.on{background:linear-gradient(135deg,#D2AA72,#B0884F);border-color:transparent;color:#1A1208;font-weight:700}
+  body[data-page="13-cat2-equity-aifs"] .cmp-verdict{border:1px solid var(--line-mid);border-left:3px solid var(--gold);border-radius:5px;background:rgba(189,149,104,.06);padding:12px 16px;font-size:13.5px;color:var(--text-1);line-height:1.55;margin-bottom:16px}
+  body[data-page="13-cat2-equity-aifs"] .cmp-verdict .vb{display:inline-block;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:#1A1208;background:var(--gold-light);border-radius:4px;padding:2px 8px;margin-right:8px}
+  body[data-page="13-cat2-equity-aifs"] .cmp-verdict b{color:var(--gold-light)}
+  body[data-page="13-cat2-equity-aifs"] table.cmp-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  body[data-page="13-cat2-equity-aifs"] table.cmp-tbl th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-mid);color:var(--gold-light);font-weight:700;vertical-align:top}
+  body[data-page="13-cat2-equity-aifs"] table.cmp-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--text-1);vertical-align:top}
+  body[data-page="13-cat2-equity-aifs"] table.cmp-tbl td:first-child,body[data-page="13-cat2-equity-aifs"] table.cmp-tbl th:first-child{color:var(--text-3);font-weight:600;white-space:nowrap}
+  body[data-page="13-cat2-equity-aifs"] table.cmp-tbl .win{background:rgba(189,149,104,.12)}
+  body[data-page="13-cat2-equity-aifs"] table.cmp-tbl th.win{background:rgba(189,149,104,.22)}
+  body[data-page="13-cat2-equity-aifs"] .cmp-foot{font-size:11px;color:var(--text-3);font-style:italic;margin-top:12px;line-height:1.5}
+  body[data-page="13-cat2-equity-aifs"] .pms-nav-item .pms-meta{display:block;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:.2px;color:var(--gold-light);margin-top:4px;font-style:normal}
+</style>
+</head>
+<body class="view-mode pastel" data-page="13-cat2-equity-aifs">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">13 · CAT II EQUITY AIFs (PE-VC)</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+  </div>
+</div>
+
+<section>
+  <div class="cmp-head-row">
+    <div class="section-head"><h2>13 · Category II Equity AIFs (PE-VC)</h2><span class="src">All options from Centricity Reckoner — May 2026 · Slides 56–62</span></div>
+    <button type="button" class="cmp-tile" id="cmpTrigger">
+      <span class="cmp-tile-t">Comparison</span>
+      <span class="cmp-tile-arrow">→</span>
+    </button>
+  </div>
+
+  <div class="cmp-modal" id="cmpModal" hidden>
+    <div class="cmp-modal-inner">
+      <button type="button" class="cmp-close" id="cmpClose" aria-label="Close">×</button>
+      <div class="cmp-modal-title">Compare Cat II Equity (PE-VC) AIFs</div>
+      <div class="cmp-sub">Tick up to 3 funds, then choose what matters most — the best fit is highlighted.</div>
+      <div class="cmp-pick" id="cmpPick"></div>
+      <div class="cmp-pri" id="cmpPri">
+        <button type="button" data-pri="balanced" class="on">Balanced</button>
+        <button type="button" data-pri="return">Highest return</button>
+        <button type="button" data-pri="track">Proven track record</button>
+        <button type="button" data-pri="risk">Lower risk</button>
+        <button type="button" data-pri="cost">Lowest cost</button>
+      </div>
+      <div class="cmp-verdict" id="cmpVerdict"></div>
+      <div style="overflow-x:auto"><table class="cmp-tbl" id="cmpTbl"></table></div>
+      <div class="cmp-foot">Figures from the Centricity Reckoner one-pagers (May 2026). PE-VC AIFs carry high risk, long lock-ins and illiquidity; targets are not assured. For comparison only — not investment advice.</div>
+    </div>
+  </div>
+
+  <!-- ===== Product selector ===== -->
+  <div class="pms-nav no-print">
+    <div class="pms-nav-head">Click a name to open its one-pager — open as many as you like</div>
+    <div class="pms-nav-grid">
+      <button type="button" class="pms-nav-item" data-name="incred-growth"><span><b>InCred Growth Partners Fund II</b><span class="pms-meta">Min ₹1 Cr · Target 30%+</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="360one-early"><span><b>360 ONE Early-Stage Fund Series I</b><span class="pms-meta">Min ₹1 Cr · Target 30%+</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="campus-iii"><span><b>Campus Fund III</b><span class="pms-meta">Min ₹5 Cr · Target 30%+</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="bharat-value"><span><b>Bharat Value Fund Series IV</b><span class="pms-meta">Min ₹1 Cr · Growth-stage PE</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="singularity-fof"><span><b>Singularity Fund of Funds II</b> <span class="muted">(2 slides)</span><span class="pms-meta">Min ₹1 Cr · FoF · secondaries</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="valuequest-scale"><span><b>ValueQuest S.C.A.L.E. Fund II</b><span class="pms-meta">Min ₹1 Cr · Target 30%+</span></span></button>
+    </div>
+    <div class="pms-nav-actions"><button type="button" class="pms-nav-clear">Collapse all</button></div>
+  </div>
+
+  <div id="pmsList" style="display:flex;flex-direction:column;gap:18px">
+    <div class="card pms-card" data-name="incred-growth"><img src="reckoner-cat2eq-incred-growth-partners-ii.png" alt="InCred Growth Partners Fund II" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="360one-early"><img src="reckoner-cat2eq-360-one-early-stage-i.png" alt="360 ONE Early-Stage Fund Series I" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="campus-iii"><img src="reckoner-cat2eq-campus-fund-iii.png" alt="Campus Fund III" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="bharat-value"><img src="reckoner-cat2eq-bharat-value-fund-iv.png" alt="Bharat Value Fund Series IV" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="singularity-fof"><img src="reckoner-cat2eq-singularity-fof-ii-page1.png" alt="Singularity Fund of Funds II - Page 1" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="singularity-fof"><img src="reckoner-cat2eq-singularity-fof-ii-page2.png" alt="Singularity Fund of Funds II - Page 2" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="valuequest-scale"><img src="reckoner-cat2eq-valuequest-scale-ii.png" alt="ValueQuest S.C.A.L.E. Fund II" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+  </div>
+
+  <div id="pmsNoResults" style="text-align:center;padding:30px;color:#888;font-style:italic">↑ Click a product name above to open its one-pager. You can open as many as you like.</div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>This material is intended for informational purposes only and does not constitute investment advice or a research report as defined under the SEBI (Research Analyst) Regulations, 2014. The views expressed are not tailored to any specific investor(s). Past performance is not indicative of future results. Investment products and market outlooks are subject to risks, including potential loss of principal. Investors should independently evaluate all information and consult their financial advisor before making any investment decisions. Data and information used in this post are sourced on as is basis from publicly available information and third-party reports/sites. Centricity (including its affiliates, directors, and employees) assumes no liability for any loss arising from the use of this material.</div>
+  <div style="margin-top:8px">Centricity Advisory Services Private Limited | Registered Office: 203B, 2nd Floor, Tower B, Global Business Park, DLF QE, Gurgaon, Haryana, India, 122002<br/>CIN: U67190HR2022PTC104568 | SEBI Registered Investment Adviser No. INA000018559</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+<script>
+(function(){
+  var FUNDS=[
+    {k:'incred',n:'InCred Growth Partners II',r:{stage:'Growth &amp; late-stage PE (EBITDA-positive "Super 8")',ret:'&gt;30% gross',track:'IGPF-I (2025) ~28% IRR',sector:'Sector-agnostic · established + emerging',tenure:'6 yr from first close',size:'₹750 cr (+₹500 greenshoe) · raised ~₹775 cr',min:'₹1 Cr',fee:'2.0% · 20% carry · 12% hurdle'},s:{return:4,track:4,risk:4,cost:3}},
+    {k:'360one',n:'360 ONE Early-Stage I',r:{stage:'Early-stage VC (Seed–Series A)',ret:'&gt;30% gross',track:'First series (no prior fund)',sector:'Fintech · Consumer Tech · Deep Tech · Defence',tenure:'10 yr (+2)',size:'₹500 cr (+₹250 greenshoe) · raised ~₹200 cr',min:'₹1 Cr',fee:'1.75–2.0% · 17.5–20% carry · 12% hurdle'},s:{return:4,track:2,risk:2,cost:4}},
+    {k:'campus',n:'Campus Fund III',r:{stage:'Pre-seed / early VC (university ecosystem)',ret:'&gt;30% gross',track:'Fund I (2020) ~38% IRR · 3.76× MOIC',sector:'Student / alumni-founded startups',tenure:'10 yr (1+1)',size:'₹850 cr · raised ~₹700 cr',min:'₹5 Cr',fee:'1.0% · 20% carry (25% &gt;3×) · 10% hurdle'},s:{return:5,track:5,risk:2,cost:5}},
+    {k:'bharat',n:'Bharat Value Fund IV',r:{stage:'Growth-stage PE · IPO/strategic exit ~3.5 yr',ret:'Growth PE · IPO-bound',track:'BVF I–III track (Pantomath)',sector:'Make-in-India · rural consumption · impact',tenure:'5.5 yr',size:'₹4,000 cr (3,000+1,000) · raised ~₹1,500 cr',min:'₹1 Cr',fee:'2.0% · 15–20% carry · 15% hurdle'},s:{return:4,track:4,risk:4,cost:4}},
+    {k:'valuequest',n:'ValueQuest S.C.A.L.E. II',r:{stage:'Growth + late-stage PE (scalable, sector-agnostic)',ret:'&gt;30% gross (Fund I ~33%)',track:'Fund I gross ~33% · net ~31% · 1.7× MOIC',sector:'Sector-agnostic growth',tenure:'8 yr (1+1)',size:'₹3,000 cr (+₹1,000 greenshoe) · raised ~₹1,700 cr',min:'₹1 Cr',fee:'2.0% · 20% carry · 10% hurdle'},s:{return:5,track:5,risk:4,cost:3}},
+    {k:'singularity',n:'Singularity FoF II',r:{stage:'Fund-of-Funds — VC/PE secondaries',ret:'Secondaries at &gt;25% discount · 3–5 yr horizon',track:'Sponsor pedigree (Madhu / Yash Kela)',sector:'Diversified across funds, sectors, vintages',tenure:'10 yr (+1+1)',size:'₹500 cr (+₹100 greenshoe)',min:'₹1 Cr',fee:'FoF structure'},s:{return:2,track:3,risk:5,cost:3}}
+  ];
+  var CRIT=[['stage','Strategy / stage'],['ret','Target gross return'],['track','Track record (prior fund)'],['sector','Sector focus'],['tenure','Fund life'],['size','Fund size / raised'],['min','Minimum investment'],['fee','Fees (mgmt / carry / hurdle)']];
+  var PRI={balanced:'best overall balance of return, track record, risk and cost',return:'the highest return potential',track:'the strongest prior-fund track record',risk:'the most diversified / lower-risk profile',cost:'the leanest fees'};
+  var FLD={return:'ret',track:'track',risk:'stage',cost:'fee'};
+  var byk={}; FUNDS.forEach(function(f){byk[f.k]=f;});
+  var sel=['campus','valuequest','singularity'], pri='balanced';
+  var pick=document.getElementById('cmpPick'), tbl=document.getElementById('cmpTbl'), ver=document.getElementById('cmpVerdict'), pbtns=document.querySelectorAll('#cmpPri button');
+  if(!pick||!tbl) return;
+  function score(f){ return pri==='balanced'?(f.s.return+f.s.track+f.s.risk+f.s.cost):f.s[pri]; }
+  function winner(){ var best=null,bs=-1; sel.forEach(function(k){ var f=byk[k],sc=score(f); if(sc>bs){bs=sc;best=f;} }); return best; }
+  function renderPick(){
+    pick.innerHTML='';
+    FUNDS.forEach(function(f){
+      var on=sel.indexOf(f.k)>-1;
+      var b=document.createElement('button'); b.type='button';
+      b.className='pk'+(on?' sel':'')+((sel.length>=3&&!on)?' dim':'');
+      b.innerHTML=f.n+(on?' <span class="pkx">✓</span>':'');
+      b.addEventListener('click',function(){ var i=sel.indexOf(f.k); if(i>-1){sel.splice(i,1);} else if(sel.length<3){sel.push(f.k);} render(); });
+      pick.appendChild(b);
+    });
+  }
+  function render(){
+    renderPick();
+    var sf=sel.map(function(k){return byk[k];}), w=(sf.length>=2)?winner():null;
+    var h='<thead><tr><th>Criterion</th>'+sf.map(function(f){return '<th'+(w&&f.k===w.k?' class="win"':'')+'>'+f.n+'</th>';}).join('')+'</tr></thead>';
+    var b='<tbody>'+CRIT.map(function(c){return '<tr><td>'+c[1]+'</td>'+sf.map(function(f){return '<td'+(w&&f.k===w.k?' class="win"':'')+'>'+f.r[c[0]]+'</td>';}).join('')+'</tr>';}).join('')+'</tbody>';
+    tbl.innerHTML=h+b;
+    if(sf.length<2){ ver.innerHTML='<span class="vb">Pick funds</span> Select at least two funds above to compare.'; }
+    else { ver.innerHTML='<span class="vb">Best fit</span> <b>'+w.n+'</b> — '+PRI[pri]+(pri!=='balanced'?': '+w.r[FLD[pri]]:'')+'.'; }
+    pbtns.forEach(function(x){x.classList.toggle('on',x.dataset.pri===pri);});
+  }
+  pbtns.forEach(function(x){ x.addEventListener('click',function(){ pri=x.dataset.pri; render(); }); });
+  render();
+  var trg=document.getElementById('cmpTrigger'), modal=document.getElementById('cmpModal'), cl=document.getElementById('cmpClose');
+  function op(){ if(modal){modal.removeAttribute('hidden');document.body.style.overflow='hidden';} }
+  function cz(){ if(modal){modal.setAttribute('hidden','');document.body.style.overflow='';} }
+  if(trg)trg.addEventListener('click',op); if(cl)cl.addEventListener('click',cz);
+  if(modal)modal.addEventListener('click',function(e){if(e.target===modal)cz();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')cz();});
+})();
+</script>
+</body>
+</html>

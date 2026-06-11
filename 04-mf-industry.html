@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>04 · MF Industry — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body[data-page="04-mf-industry"] section{padding:26px 32px;border-bottom:none}
+  .mo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .mo-head .lhs{display:flex;align-items:flex-start;gap:18px}
+  .mo-01{font-family:Cambria,Georgia,serif;font-size:44px;font-weight:700;color:#C19A63;line-height:.9}
+  .mo-title{font-family:Cambria,Georgia,serif;font-size:29px;font-weight:700;letter-spacing:.5px;color:#F2ECE0;text-transform:uppercase;line-height:1.05;margin:0}
+  .mo-sources{font-style:italic;color:rgba(242,236,224,.5);font-size:12.5px;margin-top:6px;letter-spacing:.3px}
+  .mo-updated{font-style:italic;color:rgba(242,236,224,.42);font-size:12px}
+  .mo-divider{height:1px;background:linear-gradient(90deg,rgba(189,149,104,.4),rgba(189,149,104,.1));margin:16px 0 22px}
+  .mo-rhs{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .lm-tile{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:20px;border:none;border-radius:6px;padding:16px 24px;text-decoration:none;background:linear-gradient(135deg,#D2AA72,#B0884F);transition:filter .2s,box-shadow .2s;min-width:300px;box-shadow:0 4px 16px rgba(189,149,104,.3)}
+  .lm-tile:hover{filter:brightness(1.07);box-shadow:0 8px 26px rgba(189,149,104,.45)}
+  .lm-tile .lm-eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(26,18,8,.62);font-weight:700;display:block}
+  .lm-tile .lm-title{font-size:18px;color:#1A1208;font-weight:700;margin-top:4px;display:block}
+  .lm-tile .lm-arrow{color:#1A1208;font-size:24px;font-weight:700}
+
+  .mf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+  .mf-kpi{border:1px solid rgba(189,149,104,.2);border-radius:6px;background:rgba(255,255,255,.012);padding:17px 20px;text-align:center}
+  .mf-klbl{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:#BD9568;font-weight:600;min-height:28px}
+  .mf-kval{font-family:Cambria,Georgia,serif;font-size:29px;font-weight:700;color:#F2ECE0;margin-top:6px;line-height:1}
+  .mf-kval small{font-size:13px;color:rgba(242,236,224,.55)}
+  .mf-ksub{font-size:11.5px;margin-top:9px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .mf-ksub .ar{font-size:8px}
+  .mf-ksub .up{color:#7FB48F;font-weight:700}
+  .mf-ksub .down{color:#D98A6E;font-weight:700}
+  .mf-ksub .pv{color:rgba(242,236,224,.45)}
+
+  .mf-charts{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+  .mf-cc{border:1px solid rgba(189,149,104,.2);border-radius:6px;background:rgba(255,255,255,.012);padding:18px 22px 16px}
+  .mf-cct{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#C19A63;font-weight:600;margin-bottom:12px}
+  .mf-cw{position:relative;height:268px}
+  .mf-donut{position:relative;height:200px}
+  .mf-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+  .mf-center .v{font-family:Cambria,Georgia,serif;font-size:24px;font-weight:700;color:#F2ECE0}
+  .mf-center .l{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(242,236,224,.42);margin-top:2px}
+  .mf-leg{margin-top:14px}
+  .mf-leg .row{display:flex;align-items:center;gap:9px;font-size:12px;padding:5px 0;border-top:1px solid rgba(189,149,104,.1)}
+  .mf-leg .row:first-child{border-top:none}
+  .mf-leg .dot{width:9px;height:9px;border-radius:2px;flex:0 0 auto}
+  .mf-leg .nm{color:rgba(242,236,224,.7);flex:1}
+  .mf-leg .vl{color:#F2ECE0;font-weight:600}
+  .mf-leg .pc{color:rgba(189,149,104,.7);min-width:48px;text-align:right}
+
+  .ee-take{border:1px solid rgba(189,149,104,.3);border-left:3px solid #C19A63;border-radius:4px;background:rgba(189,149,104,.06);padding:16px 22px;margin-top:22px}
+  .ee-take .h{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#C19A63;font-weight:600;margin-bottom:8px}
+  .ee-take p{font-size:14px;color:rgba(242,236,224,.78);line-height:1.6;margin:0}
+  .ee-take p b{color:#F2ECE0;font-weight:700}
+  .ee-take ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 26px}
+  .ee-take li{position:relative;padding-left:18px;font-size:13px;color:rgba(242,236,224,.7);line-height:1.55}
+  .ee-take li::before{content:'▸';position:absolute;left:0;top:1px;color:#C19A63;font-size:11px}
+  .ee-take li b{color:#F2ECE0;font-weight:700}
+  @media (max-width:980px){ .ee-take ul{grid-template-columns:1fr} }
+  @media (max-width:980px){ .mf-kpis{grid-template-columns:repeat(2,1fr)} .mf-charts{grid-template-columns:1fr} }
+</style>
+</head>
+<body class="view-mode pastel" data-page="04-mf-industry">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">04 · MUTUAL FUND INDUSTRY</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+  </div>
+</div>
+
+<section>
+  <div class="mo-head">
+    <div class="lhs">
+      <div class="mo-01">04</div>
+      <div>
+        <h2 class="mo-title">Mutual Fund Industry</h2>
+        <div class="mo-sources">Source: AMFI Monthly Data</div>
+      </div>
+    </div>
+    <div class="mo-rhs"><a class="lm-tile" href="about-mutual-funds.html" title="Learn more about Mutual Funds"><span class="lm-txt"><span class="lm-eyebrow">Learn more</span><span class="lm-title">About Mutual Funds</span></span><span class="lm-arrow">→</span></a></div>
+  </div>
+  <div class="mo-divider"></div>
+
+  <div class="mf-kpis">
+    <div class="mf-kpi">
+      <div class="mf-klbl">SIP Inflows · Apr-26</div>
+      <div class="mf-kval">₹<span contenteditable="true">31,115</span> <small>Cr</small></div>
+      <div class="mf-ksub"><span class="down"><span class="ar">▼</span> ₹972 Cr</span><span class="pv">MoM · prev ₹32,087 Cr</span></div>
+    </div>
+    <div class="mf-kpi">
+      <div class="mf-klbl">SIP Contributing A/cs</div>
+      <div class="mf-kval"><span contenteditable="true">9.65</span> <small>Cr</small></div>
+      <div class="mf-ksub"><span class="pv">Live SIP accounts</span></div>
+    </div>
+    <div class="mf-kpi">
+      <div class="mf-klbl">Total MF AUM</div>
+      <div class="mf-kval">₹<span contenteditable="true">81.92</span> <small>L Cr</small></div>
+      <div class="mf-ksub"><span class="up"><span class="ar">▲</span> ₹2.71 L Cr</span><span class="pv">MoM · prev ₹79.21 L Cr</span></div>
+    </div>
+    <div class="mf-kpi">
+      <div class="mf-klbl">Equity AUM Share</div>
+      <div class="mf-kval"><span contenteditable="true">40</span><small>%</small></div>
+      <div class="mf-ksub"><span class="pv">Largest sub-asset class</span></div>
+    </div>
+  </div>
+
+  <div class="mf-charts">
+    <div class="mf-cc">
+      <div class="mf-cct">Monthly SIP Inflow Trend · ₹ Cr</div>
+      <div class="mf-cw"><canvas id="sipTrend"></canvas></div>
+    </div>
+    <div class="mf-cc">
+      <div class="mf-cct">AUM by Sub-Asset Class</div>
+      <div class="mf-donut"><canvas id="aumPie"></canvas><div class="mf-center"><div class="v">₹80 L Cr</div><div class="l">Total AUM</div></div></div>
+      <div class="mf-leg">
+        <div class="row"><span class="dot" style="background:#C8A06E"></span><span class="nm">Equity</span><span class="vl">₹31,97,698 Cr</span><span class="pc">40.0%</span></div>
+        <div class="row"><span class="dot" style="background:#D9C2A0"></span><span class="nm">Debt</span><span class="vl">₹16,51,502 Cr</span><span class="pc">20.6%</span></div>
+        <div class="row"><span class="dot" style="background:#8A8175"></span><span class="nm">Hybrid</span><span class="vl">₹10,34,774 Cr</span><span class="pc">12.9%</span></div>
+        <div class="row"><span class="dot" style="background:#5C564E"></span><span class="nm">Others</span><span class="vl">₹21,16,056 Cr</span><span class="pc">26.5%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ee-take">
+    <div class="h">What it means</div>
+    <ul>
+      <li><b>SIP run-rate is structural</b> — Apr ₹31,115 Cr keeps inflows at/above ₹30,000 Cr in 7 of the last 8 months (only Feb's short month dipped, to ₹28,950 Cr); that annualises to ~₹3.7 L Cr of recurring retail money.</li>
+      <li><b>April's dip is optical</b> — the ₹972 Cr MoM fall follows March's year-end peak (₹32,087 Cr) and reflects fewer SIP-debit days, not a trend break.</li>
+      <li><b>AUM at a record ₹81.9 L Cr</b> — up ₹2.71 L Cr (~+3.4%) MoM, on mark-to-market gains plus net inflows.</li>
+      <li><b>Equity leads the mix at ~40%</b> (₹31.98 L Cr); "Others" — passives, ETFs, liquid — is a sizeable 26.5%, debt 20.6%, hybrid 12.9%.</li>
+      <li><b>Breadth matters</b> — 9.65 Cr live SIP accounts; folio persistence and the stoppage ratio tell you more than any single month's flow.</li>
+      <li><b>In context</b> — SIP/DII flow is absorbing FII outflows (page 01) and held the index up while earnings lagged (page 03); a sustained slowdown would pull away the market's main support.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>This material is intended for informational purposes only and does not constitute investment advice or a research report as defined under the SEBI (Research Analyst) Regulations, 2014. The views expressed are not tailored to any specific investor(s). Past performance is not indicative of future results. Investment products and market outlooks are subject to risks, including potential loss of principal. Investors should independently evaluate all information and consult their financial advisor before making any investment decisions. Data and information used in this post are sourced on as is basis from publicly available information and third-party reports/sites. Centricity (including its affiliates, directors, and employees) assumes no liability for any loss arising from the use of this material.</div>
+  <div style="margin-top:8px">Centricity Advisory Services Private Limited | Registered Office: 203B, 2nd Floor, Tower B, Global Business Park, DLF QE, Gurgaon, Haryana, India, 122002<br/>CIN: U67190HR2022PTC104568 | SEBI Registered Investment Adviser No. INA000018559</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+<script>
+(function(){
+  window.addEventListener('load',function(){
+    if(!window.Chart) return;
+    var bar=document.getElementById('sipTrend');
+    if(bar) new Chart(bar,{type:'bar',
+      data:{labels:['May-25','Jun-25','Jul-25','Aug-25','Sep-25','Oct-25','Nov-25','Dec-25','Jan-26','Feb-26','Mar-26','Apr-26'],
+        datasets:[{data:[27688,28464,28738,29361,30002,30200,30815,31200,31650,28950,32087,31115],
+          backgroundColor:function(c){return c.dataIndex===11?'#E2BB87':'#C8A06E';},borderRadius:3,maxBarThickness:26}]},
+      options:{responsive:true,maintainAspectRatio:false,animation:false,
+        plugins:{legend:{display:false},tooltip:{enabled:true,callbacks:{label:function(c){return '₹'+c.parsed.y.toLocaleString('en-IN')+' Cr';}}}},
+        scales:{y:{beginAtZero:false,min:26000,grid:{color:'rgba(189,149,104,.08)'},border:{display:false},ticks:{color:'rgba(242,236,224,.38)',font:{size:10},callback:function(v){return (v/1000)+'k';}}},
+          x:{grid:{display:false},border:{display:false},ticks:{color:'rgba(242,236,224,.45)',font:{size:9.5},maxRotation:0,autoSkip:false}}}}});
+    var pie=document.getElementById('aumPie');
+    if(pie) new Chart(pie,{type:'doughnut',
+      data:{labels:['Equity','Debt','Hybrid','Others'],
+        datasets:[{data:[3197698,1651502,1034774,2116056],backgroundColor:['#C8A06E','#D9C2A0','#8A8175','#5C564E'],borderColor:'#0E0B08',borderWidth:2,hoverOffset:0}]},
+      options:{cutout:'70%',responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:true,callbacks:{label:function(c){var t=c.dataset.data.reduce(function(a,b){return a+b;},0);return c.label+': ₹'+c.parsed.toLocaleString('en-IN')+' Cr ('+(c.parsed/t*100).toFixed(1)+'%)';}}}}}});
+  });
+})();
+</script>
+</body>
+</html>

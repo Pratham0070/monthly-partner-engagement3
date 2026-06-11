@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>05 · PMS Industry — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body[data-page="05-pms-industry"] section{padding:26px 32px;border-bottom:none}
+  .mo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .mo-head .lhs{display:flex;align-items:flex-start;gap:18px}
+  .mo-01{font-family:Cambria,Georgia,serif;font-size:44px;font-weight:700;color:#C19A63;line-height:.9}
+  .mo-title{font-family:Cambria,Georgia,serif;font-size:29px;font-weight:700;letter-spacing:.5px;color:#F2ECE0;text-transform:uppercase;line-height:1.05;margin:0}
+  .mo-sources{font-style:italic;color:rgba(242,236,224,.5);font-size:12.5px;margin-top:6px;letter-spacing:.3px}
+  .mo-updated{font-style:italic;color:rgba(242,236,224,.42);font-size:12px}
+  .mo-divider{height:1px;background:linear-gradient(90deg,rgba(189,149,104,.4),rgba(189,149,104,.1));margin:16px 0 22px}
+  .mo-rhs{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .lm-tile{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:20px;border:none;border-radius:6px;padding:16px 24px;text-decoration:none;background:linear-gradient(135deg,#D2AA72,#B0884F);transition:filter .2s,box-shadow .2s;min-width:300px;box-shadow:0 4px 16px rgba(189,149,104,.3)}
+  .lm-tile:hover{filter:brightness(1.07);box-shadow:0 8px 26px rgba(189,149,104,.45)}
+  .lm-tile .lm-eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(26,18,8,.62);font-weight:700;display:block}
+  .lm-tile .lm-title{font-size:18px;color:#1A1208;font-weight:700;margin-top:4px;display:block}
+  .lm-tile .lm-arrow{color:#1A1208;font-size:24px;font-weight:700}
+
+  .mf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+  .mf-kpi{border:1px solid rgba(189,149,104,.2);border-radius:6px;background:rgba(255,255,255,.012);padding:24px 26px;text-align:center}
+  .mf-klbl{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#BD9568;font-weight:600;min-height:30px}
+  .mf-kval{font-family:Cambria,Georgia,serif;font-size:38px;font-weight:700;color:#F2ECE0;margin-top:9px;line-height:1}
+  .mf-kval small{font-size:16px;color:rgba(242,236,224,.55)}
+  .mf-ksub{font-size:12.5px;margin-top:13px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .mf-ksub .ar{font-size:8px}
+  .mf-ksub .up{color:#7FB48F;font-weight:700}
+  .mf-ksub .pv{color:rgba(242,236,224,.45)}
+
+  .mf-charts{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+  .mf-cc{border:1px solid rgba(189,149,104,.2);border-radius:6px;background:rgba(255,255,255,.012);padding:18px 22px 16px}
+  .mf-cct{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#C19A63;font-weight:600;margin-bottom:12px}
+  .mf-cw{position:relative;height:262px}
+  .pl{list-style:none;margin:0;padding:0}
+  .pl li{position:relative;padding-left:18px;font-size:13px;color:rgba(242,236,224,.72);line-height:1.55;margin-bottom:13px}
+  .pl li:last-child{margin-bottom:0}
+  .pl li::before{content:'▸';position:absolute;left:0;top:1px;color:#C19A63;font-size:11px}
+  .pl li b{color:#F2ECE0;font-weight:700}
+
+  .ee-take{border:1px solid rgba(189,149,104,.3);border-left:3px solid #C19A63;border-radius:4px;background:rgba(189,149,104,.06);padding:16px 22px;margin-top:20px}
+  .ee-take .h{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#C19A63;font-weight:600;margin-bottom:10px}
+  .ee-take ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 26px}
+  .ee-take li{position:relative;padding-left:18px;font-size:13px;color:rgba(242,236,224,.72);line-height:1.55}
+  .ee-take li::before{content:'▸';position:absolute;left:0;top:1px;color:#C19A63;font-size:11px}
+  .ee-take li b{color:#F2ECE0;font-weight:700}
+  @media (max-width:980px){ .mf-kpis{grid-template-columns:repeat(2,1fr)} .mf-charts{grid-template-columns:1fr} .ee-take ul{grid-template-columns:1fr} }
+</style>
+</head>
+<body class="view-mode pastel" data-page="05-pms-industry">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">05 · PMS INDUSTRY</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+  </div>
+</div>
+
+<section>
+  <div class="mo-head">
+    <div class="lhs">
+      <div class="mo-01">05</div>
+      <div>
+        <h2 class="mo-title">PMS Industry</h2>
+        <div class="mo-sources">Source: SEBI / APMI</div>
+      </div>
+    </div>
+    <div class="mo-rhs"><a class="lm-tile" href="about-pms.html" title="Learn more about PMS"><span class="lm-txt"><span class="lm-eyebrow">Learn more</span><span class="lm-title">About PMS</span></span><span class="lm-arrow">→</span></a></div>
+  </div>
+  <div class="mo-divider"></div>
+
+  <div class="mf-kpis">
+    <div class="mf-kpi">
+      <div class="mf-klbl">PMS AUM · incl. EPFO</div>
+      <div class="mf-kval">₹<span contenteditable="true">38</span> <small>L Cr</small></div>
+      <div class="mf-ksub"><span class="up"><span class="ar">▲</span> 7.0% YoY</span><span class="pv">prev ₹35.5 L Cr</span></div>
+    </div>
+    <div class="mf-kpi">
+      <div class="mf-klbl">Total PMS Clients</div>
+      <div class="mf-kval"><span contenteditable="true">2,15,712</span></div>
+      <div class="mf-ksub"><span class="pv">Accounts · as at Mar-26</span></div>
+    </div>
+    <div class="mf-kpi">
+      <div class="mf-klbl">Minimum Ticket</div>
+      <div class="mf-kval">₹<span contenteditable="true">50</span> <small>L</small></div>
+      <div class="mf-ksub"><span class="pv">SEBI mandated minimum</span></div>
+    </div>
+    <div class="mf-kpi">
+      <div class="mf-klbl">Typical Holdings</div>
+      <div class="mf-kval"><span contenteditable="true">15–25</span></div>
+      <div class="mf-ksub"><span class="pv">Concentrated portfolios</span></div>
+    </div>
+  </div>
+
+  <div class="mf-charts">
+    <div class="mf-cc">
+      <div class="mf-cct">PMS AUM Trend · ₹ L Cr</div>
+      <div class="mf-cw"><canvas id="pmsTrend"></canvas></div>
+    </div>
+    <div class="mf-cc">
+      <div class="mf-cct">Key Observations</div>
+      <ul class="pl">
+        <li><b>Customized portfolio</b> — investments are tailored to the investor's risk appetite, financial goals and investment horizon.</li>
+        <li><b>Professional management</b> — experienced fund managers make the investment decisions and actively monitor the portfolio.</li>
+        <li><b>Direct ownership of securities</b> — unlike mutual funds, investors directly own the stocks, bonds and other securities in their PMS account.</li>
+        <li><b>Personalized investment strategy</b> — managers can run specific mandates: growth, value, dividend or sector-focused investing.</li>
+        <li><b>Transparency</b> — full visibility into every transaction, holding and the portfolio's performance.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ee-take">
+    <div class="h">What it means</div>
+    <ul>
+      <li><b>Steady structural climb</b> — AUM ₹20.5 → ₹38 L Cr over five years (~13% CAGR), up ~7% YoY.</li>
+      <li><b>Read the headline with a lens</b> — ₹38 L Cr includes large EPFO / institutional mandates; discretionary HNI PMS is a much smaller subset.</li>
+      <li><b>Due diligence over averages</b> — with dispersion this wide, track record, drawdown and fee structure matter more than the category mean.</li>
+    </ul>
+  </div>
+
+  <div class="ee-take">
+    <div class="h">Key Considerations Before Investing</div>
+    <ul>
+      <li><b>Fee structure</b> — typically a fixed fee (~1.5–2.5% p.a.) and/or a performance fee (~10–20% over a hurdle), often with a high-water mark; always compare returns net of fees.</li>
+      <li><b>Taxation</b> — you directly own the securities, so gains are taxed in your hands on each transaction (STCG / LTCG); a high-churn PMS can carry more tax drag than a mutual fund.</li>
+      <li><b>Liquidity</b> — open-ended with no hard lock-in, but early-exit loads are common and redemptions settle over several working days, not instantly.</li>
+      <li><b>Concentration risk</b> — 15–25 stocks means higher tracking error and wider outcomes versus the benchmark, in both directions.</li>
+      <li><b>Suitability</b> — a ₹50 L+ vehicle for HNI / UHNI who want customization and direct ownership and can sit through concentrated drawdowns.</li>
+      <li><b>Operational load</b> — richer, transaction-level reporting, but the investor carries the tax-reporting and reconciliation effort a pooled fund handles for you.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>This material is intended for informational purposes only and does not constitute investment advice or a research report as defined under the SEBI (Research Analyst) Regulations, 2014. The views expressed are not tailored to any specific investor(s). Past performance is not indicative of future results. Investment products and market outlooks are subject to risks, including potential loss of principal. Investors should independently evaluate all information and consult their financial advisor before making any investment decisions. Data and information used in this post are sourced on as is basis from publicly available information and third-party reports/sites. Centricity (including its affiliates, directors, and employees) assumes no liability for any loss arising from the use of this material.</div>
+  <div style="margin-top:8px">Centricity Advisory Services Private Limited | Registered Office: 203B, 2nd Floor, Tower B, Global Business Park, DLF QE, Gurgaon, Haryana, India, 122002<br/>CIN: U67190HR2022PTC104568 | SEBI Registered Investment Adviser No. INA000018559</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+<script>
+(function(){
+  function build(){
+    var el=document.getElementById('pmsTrend'); if(!el||!window.Chart) return;
+    var labels=['Mar-21','Mar-22','Mar-23','Mar-24','Mar-25','Mar-26'];
+    var data=[20.5,24.0,28.0,32.5,35.5,38.0];
+    var fx={id:'fx',
+      beforeDatasetsDraw:function(c){ c.ctx.save(); c.ctx.shadowColor='rgba(200,160,110,0.5)'; c.ctx.shadowBlur=12; },
+      afterDatasetsDraw:function(c){ c.ctx.restore();
+        var m=c.getDatasetMeta(0), ctx=c.ctx;
+        ctx.save(); ctx.font='600 11px Cambria,serif'; ctx.fillStyle='rgba(242,236,224,0.85)'; ctx.textAlign='center';
+        m.data.forEach(function(p,i){ ctx.fillText('₹'+data[i].toFixed(1), p.x, p.y-13); });
+        ctx.restore();
+        var act=(c.tooltip&&c.tooltip.getActiveElements)?c.tooltip.getActiveElements():[];
+        if(act.length){ var x=act[0].element.x, a=c.chartArea;
+          ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle='rgba(200,160,110,0.45)'; ctx.lineWidth=1;
+          ctx.beginPath(); ctx.moveTo(x,a.top); ctx.lineTo(x,a.bottom); ctx.stroke(); ctx.restore(); }
+      }};
+    new Chart(el,{type:'line',
+      data:{labels:labels,datasets:[{label:'PMS AUM',data:data,borderColor:'#D9B486',borderWidth:2.5,tension:.4,fill:true,
+        backgroundColor:function(ctx){var c=ctx.chart,a=c.chartArea;if(!a)return 'rgba(200,160,110,0.15)';var g=c.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,'rgba(200,160,110,0.42)');g.addColorStop(1,'rgba(200,160,110,0.02)');return g;},
+        pointRadius:2.5,pointBackgroundColor:'#E7C892',pointBorderColor:'rgba(0,0,0,0)',pointHoverRadius:7,pointHoverBackgroundColor:'#F4EEE2',pointHoverBorderColor:'#C8A06E',pointHoverBorderWidth:3}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        animation:{duration:1100,easing:'easeOutQuart'},
+        interaction:{mode:'index',intersect:false},
+        layout:{padding:{top:20}},
+        plugins:{legend:{display:false},
+          tooltip:{enabled:true,displayColors:false,backgroundColor:'rgba(14,11,8,0.96)',borderColor:'rgba(189,149,104,0.5)',borderWidth:1,
+            titleColor:'#D9B486',titleFont:{family:'Cambria,serif',size:12,weight:'700'},bodyColor:'#F2ECE0',bodyFont:{family:'Cambria,serif',size:15,weight:'700'},padding:11,cornerRadius:6,
+            callbacks:{title:function(it){return 'FY ending '+it[0].label;},
+              label:function(c){return '₹'+c.parsed.y.toFixed(1)+' L Cr';},
+              afterLabel:function(c){if(c.dataIndex===0)return '';var pv=data[c.dataIndex-1];var ch=(c.parsed.y-pv)/pv*100;return (ch>=0?'▲ +':'▼ ')+ch.toFixed(1)+'% YoY';}}}},
+        scales:{y:{grace:'6%',grid:{color:'rgba(189,149,104,.08)'},border:{display:false},ticks:{color:'rgba(242,236,224,.38)',font:{size:10},callback:function(v){return '₹'+v+'L';}}},
+          x:{grid:{display:false},border:{display:false},ticks:{color:'rgba(242,236,224,.5)',font:{size:10.5}}}}},
+      plugins:[fx]});
+  }
+  window.addEventListener('load',build);
+})();
+</script>
+</body>
+</html>

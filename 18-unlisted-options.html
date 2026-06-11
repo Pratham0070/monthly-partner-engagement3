@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>18 · Unlisted Options — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+<style>
+  body[data-page="18-unlisted-options"] .unl-prices{margin:20px 0 8px;border:1px solid var(--line-mid);border-radius:6px;background:var(--bg-card);padding:16px 20px 6px}
+  body[data-page="18-unlisted-options"] .unl-ph{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
+  body[data-page="18-unlisted-options"] .unl-ph span{font-weight:400;letter-spacing:.3px;text-transform:none;color:var(--text-3);font-style:italic}
+  body[data-page="18-unlisted-options"] table.unl-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+  body[data-page="18-unlisted-options"] table.unl-tbl th{text-align:left;color:var(--gold-light);font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:9px 12px;border-bottom:1px solid var(--line-mid)}
+  body[data-page="18-unlisted-options"] table.unl-tbl td{padding:11px 12px;color:var(--text-1);border-bottom:1px solid var(--line)}
+  body[data-page="18-unlisted-options"] table.unl-tbl tr:last-child td{border-bottom:none}
+  body[data-page="18-unlisted-options"] table.unl-tbl td:nth-child(n+2),body[data-page="18-unlisted-options"] table.unl-tbl th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body class="view-mode pastel" data-page="18-unlisted-options">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">18 · UNLISTED OPTIONS</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+  </div>
+</div>
+
+<section>
+  <div class="section-head"><h2>18 · Unlisted Options</h2><span class="src">All options from Centricity Reckoner — May 2026 · Slides 64–68</span></div>
+
+  <!-- ===== Product selector ===== -->
+  <div class="pms-nav no-print">
+    <div class="pms-nav-head">Click a name to open its one-pager — open as many as you like</div>
+    <div class="pms-nav-grid">
+      <button type="button" class="pms-nav-item" data-name="sbi-amc"><span><b>SBI AMC</b> <span class="muted">(Asset Management · Pre-IPO)</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="orbis"><span><b>Orbis Financial</b> <span class="muted">(Financial Services · Pre-IPO)</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="ppfas"><span><b>Parag Parikh Financial Advisory Services (PPFAS)</b> <span class="muted">(AMC · Pre-IPO)</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="goodluck"><span><b>Goodluck Defence &amp; Aerospace</b> <span class="muted">(Defence Manufacturing · Pre-IPO)</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="esds"><span><b>ESDS Software Solution</b> <span class="muted">(Cloud / Data Centre · Pre-IPO)</span></span></button>
+    </div>
+    <div class="pms-nav-actions"><button type="button" class="pms-nav-clear">Collapse all</button></div>
+  </div>
+
+  <div class="unl-prices">
+    <div class="unl-ph">1-Month Price Range <span>· indicative · unlisted prices typically move ±10% within a month</span></div>
+    <table class="unl-tbl">
+      <tr><th>Company</th><th>1-Month Price Range (±10%)</th></tr>
+      <tr><td>SBI AMC</td><td>₹711 – ₹869</td></tr>
+      <tr><td>Orbis Financial</td><td>₹346 – ₹424</td></tr>
+      <tr><td>Parag Parikh (PPFAS)</td><td>₹15,993 – ₹19,547</td></tr>
+      <tr><td>Goodluck Defence &amp; Aerospace</td><td>₹315 – ₹385</td></tr>
+      <tr><td>ESDS Software Solution</td><td>₹666 – ₹814</td></tr>
+    </table>
+  </div>
+
+  <div id="pmsList" style="display:flex;flex-direction:column;gap:18px">
+
+    <div class="card pms-card" data-name="sbi-amc" data-pms="sbi amc fund management asset management amundi joint venture state bank india branches investor service centers pre-ipo" style="padding:0;border-top:none">
+      <img src="reckoner-unlisted-sbi-amc.png" alt="SBI AMC — Unlisted Equity, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+    <div class="card pms-card" data-name="orbis" data-pms="orbis financial corporation custody fund accounting clearing commodity equity derivatives share transfer agency pre-ipo" style="padding:0;border-top:none">
+      <img src="reckoner-unlisted-orbis.png" alt="Orbis Financial Corporation — Unlisted Equity, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+    <div class="card pms-card" data-name="ppfas" data-pms="ppfas parag parikh financial advisory services portfolio management mutual fund flexi-cap aum 1 lakh crore founded 1992 pre-ipo" style="padding:0;border-top:none">
+      <img src="reckoner-unlisted-ppfas.png" alt="Parag Parikh Financial Advisory Services (PPFAS) — Unlisted Equity, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+    <div class="card pms-card" data-name="goodluck" data-pms="goodluck defence aerospace artillery shell india ltd manufacturing fy28 fy26 fy27 precision steel fabrication indigenous defence pre-ipo" style="padding:0;border-top:none">
+      <img src="reckoner-unlisted-goodluck.png" alt="Goodluck Defence &amp; Aerospace — Unlisted Equity, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+    <div class="card pms-card" data-name="esds" data-pms="esds software solution piyush somani nashik mumbai cloud data center web hosting msme l&amp;t edf tech mahindra stpi cert-in pfc pre-ipo" style="padding:0;border-top:none">
+      <img src="reckoner-unlisted-esds.png" alt="ESDS Software Solution — Unlisted Equity, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+  </div>
+
+  <div id="pmsNoResults" style="text-align:center;padding:30px;color:#888;font-style:italic">↑ Click a product name above to open its one-pager. You can open as many as you like.</div>
+
+  <div class="footer-src">Source: Centricity Investment Reckoner — May 2026 · Slides 64–68 · ARN 189274 · Investments in unlisted securities are subject to liquidity, valuation and regulatory risks. Past performance is not indicative of future returns.</div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>This material is intended for informational purposes only and does not constitute investment advice or a research report as defined under the SEBI (Research Analyst) Regulations, 2014. The views expressed are not tailored to any specific investor(s). Past performance is not indicative of future results. Investment products and market outlooks are subject to risks, including potential loss of principal. Investors should independently evaluate all information and consult their financial advisor before making any investment decisions. Data and information used in this post are sourced on as is basis from publicly available information and third-party reports/sites. Centricity (including its affiliates, directors, and employees) assumes no liability for any loss arising from the use of this material.</div>
+  <div style="margin-top:8px">Centricity Advisory Services Private Limited | Registered Office: 203B, 2nd Floor, Tower B, Global Business Park, DLF QE, Gurgaon, Haryana, India, 122002<br/>CIN: U67190HR2022PTC104568 | SEBI Registered Investment Adviser No. INA000018559</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>11 · Equity PMS — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+<style>
+  body[data-page="11-focused-equity-pms"] .cmp-head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin:18px 0 10px}
+  body[data-page="11-focused-equity-pms"] .cmp-head-row .section-head{margin:0}
+  body[data-page="11-focused-equity-pms"] .cmp-tile{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;max-width:400px;text-align:left;margin:0;background:linear-gradient(135deg,#D2AA72,#B0884F);border:none;border-radius:7px;padding:18px 26px;cursor:pointer;font-family:inherit;box-shadow:0 4px 18px rgba(189,149,104,.3);transition:filter .2s,box-shadow .2s,transform .2s}
+  body[data-page="11-focused-equity-pms"] .cmp-tile:hover{filter:brightness(1.06);box-shadow:0 10px 28px rgba(189,149,104,.45);transform:translateY(-2px)}
+  body[data-page="11-focused-equity-pms"] .cmp-tile-t{font-size:18px;color:#1A1208;font-weight:700;letter-spacing:.2px}
+  body[data-page="11-focused-equity-pms"] .cmp-tile-arrow{color:#1A1208;font-size:24px;font-weight:700;line-height:1}
+  body[data-page="11-focused-equity-pms"] .cmp-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;background:rgba(6,6,6,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:24px}
+  body[data-page="11-focused-equity-pms"] .cmp-modal[hidden]{display:none}
+  body[data-page="11-focused-equity-pms"] .cmp-modal-inner{position:relative;width:min(1180px,97vw);background:linear-gradient(180deg,#16120E,#0E0C0A);border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.7);padding:26px 28px 24px}
+  body[data-page="11-focused-equity-pms"] .cmp-close{position:absolute;top:14px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-mid);background:transparent;color:var(--text-2);font-size:20px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+  body[data-page="11-focused-equity-pms"] .cmp-close:hover{background:var(--gold);color:#1A1208;border-color:transparent}
+  body[data-page="11-focused-equity-pms"] .cmp-modal-title{font-size:20px;font-weight:700;color:var(--cream);margin-bottom:4px;padding-right:36px}
+  body[data-page="11-focused-equity-pms"] .cmp-sub{color:var(--text-3);font-size:12.5px;font-style:italic;margin-bottom:14px}
+  body[data-page="11-focused-equity-pms"] .cmp-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  body[data-page="11-focused-equity-pms"] .cmp-pickgrp{width:100%;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:700;margin:8px 0 0}
+  body[data-page="11-focused-equity-pms"] .cmp-pick .pk{font-family:inherit;font-size:11.5px;color:var(--text-2);background:transparent;border:1px solid var(--line-mid);border-radius:6px;padding:6px 11px;cursor:pointer;transition:background .2s,border-color .2s,color .2s,opacity .2s}
+  body[data-page="11-focused-equity-pms"] .cmp-pick .pk:hover{border-color:var(--gold);color:var(--gold-light)}
+  body[data-page="11-focused-equity-pms"] .cmp-pick .pk.sel{background:rgba(189,149,104,.14);border-color:var(--gold);color:var(--cream);font-weight:600}
+  body[data-page="11-focused-equity-pms"] .cmp-pick .pk.dim{opacity:.38;pointer-events:none}
+  body[data-page="11-focused-equity-pms"] .cmp-pick .pkx{color:var(--gold-light);margin-left:5px;font-weight:700}
+  body[data-page="11-focused-equity-pms"] .cmp-pri{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  body[data-page="11-focused-equity-pms"] .cmp-pri button{font-family:inherit;font-size:12px;letter-spacing:.4px;color:var(--text-2);background:transparent;border:1px solid var(--line-mid);border-radius:20px;padding:7px 15px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+  body[data-page="11-focused-equity-pms"] .cmp-pri button:hover{border-color:var(--gold);color:var(--gold-light)}
+  body[data-page="11-focused-equity-pms"] .cmp-pri button.on{background:linear-gradient(135deg,#D2AA72,#B0884F);border-color:transparent;color:#1A1208;font-weight:700}
+  body[data-page="11-focused-equity-pms"] .cmp-verdict{border:1px solid var(--line-mid);border-left:3px solid var(--gold);border-radius:5px;background:rgba(189,149,104,.06);padding:12px 16px;font-size:13.5px;color:var(--text-1);line-height:1.55;margin-bottom:16px}
+  body[data-page="11-focused-equity-pms"] .cmp-verdict .vb{display:inline-block;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:#1A1208;background:var(--gold-light);border-radius:4px;padding:2px 8px;margin-right:8px}
+  body[data-page="11-focused-equity-pms"] .cmp-verdict b{color:var(--gold-light)}
+  body[data-page="11-focused-equity-pms"] table.cmp-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  body[data-page="11-focused-equity-pms"] table.cmp-tbl th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-mid);color:var(--gold-light);font-weight:700;vertical-align:top}
+  body[data-page="11-focused-equity-pms"] table.cmp-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--text-1);vertical-align:top}
+  body[data-page="11-focused-equity-pms"] table.cmp-tbl td:first-child,body[data-page="11-focused-equity-pms"] table.cmp-tbl th:first-child{color:var(--text-3);font-weight:600;white-space:nowrap}
+  body[data-page="11-focused-equity-pms"] table.cmp-tbl .win{background:rgba(189,149,104,.12)}
+  body[data-page="11-focused-equity-pms"] table.cmp-tbl th.win{background:rgba(189,149,104,.22)}
+  body[data-page="11-focused-equity-pms"] .cmp-foot{font-size:11px;color:var(--text-3);font-style:italic;margin-top:12px;line-height:1.5}
+  body[data-page="11-focused-equity-pms"] .pms-nav-item .pms-meta{display:block;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:.2px;color:var(--gold-light);margin-top:4px;font-style:normal}
+</style>
+</head>
+<body class="view-mode pastel" data-page="11-focused-equity-pms">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">11 · EQUITY PMS</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+  </div>
+</div>
+
+<section>
+  <div class="cmp-head-row">
+    <div class="section-head"><h2>11 · Equity PMS</h2><span class="src">All options from Centricity Reckoner — May 2026 · Slides 20–40 · As on 30-Apr-2026</span></div>
+    <button type="button" class="cmp-tile" id="cmpTrigger">
+      <span class="cmp-tile-t">Comparison</span>
+      <span class="cmp-tile-arrow">→</span>
+    </button>
+  </div>
+
+  <div class="cmp-modal" id="cmpModal" hidden>
+    <div class="cmp-modal-inner">
+      <button type="button" class="cmp-close" id="cmpClose" aria-label="Close">×</button>
+      <div class="cmp-modal-title">Compare Equity PMS</div>
+      <div class="cmp-sub">Tick up to 3 strategies (any cap), then choose what matters most — the best fit is highlighted.</div>
+      <div class="cmp-pick" id="cmpPick"></div>
+      <div class="cmp-pri" id="cmpPri">
+        <button type="button" data-pri="balanced" class="on">Balanced</button>
+        <button type="button" data-pri="return">Highest return</button>
+        <button type="button" data-pri="risk">Lower risk</button>
+        <button type="button" data-pri="track">Track record</button>
+        <button type="button" data-pri="cost">Lowest cost</button>
+      </div>
+      <div class="cmp-verdict" id="cmpVerdict"></div>
+      <div style="overflow-x:auto"><table class="cmp-tbl" id="cmpTbl"></table></div>
+      <div class="cmp-foot">Returns as on 30-Apr-2026, from the Centricity Reckoner one-pagers (May 2026). For comparison only — not investment advice; past performance is not indicative of future returns.</div>
+    </div>
+  </div>
+
+  <!-- ===== Product selector ===== -->
+  <div class="pms-nav no-print">
+    <div class="pms-nav-head">Click a name to open its one-pager — open as many as you like</div>
+    <div class="pms-nav-grid">
+      <button type="button" class="pms-nav-item" data-name="icici-largecap"><span><b>ICICI Pru Largecap Strategy</b> <span class="muted">(Large Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 15%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="renaissance"><span><b>Renaissance Opportunities Portfolio</b> <span class="muted">(Large Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 15%+</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="unifi"><span><b>UNIFI Capital Blended Rangoli</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 13%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="icici-contra"><span><b>ICICI Pru Contra Strategy</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 18%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="abakkus-allcap"><span><b>Abakkus All Cap Approach</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 23%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="karma"><span><b>Karma Wealth Builder Portfolio</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 11%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="stallion"><span><b>Stallion Asset Core Fund</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 15%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="buoyant"><span><b>Buoyant Capital – Opportunities</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 21%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="motilal-founders"><span><b>Motilal Oswal Founders Portfolio</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 26%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="girik"><span><b>Girik Multicap Growth Equity</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 18%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="aaa-india"><span><b>AAA India Opportunity Plan Fund</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 12%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="aditya-birla"><span><b>Aditya Birla SL India Special Opp</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 14%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="negen"><span><b>Negen Capital – Special Situations</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 17%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="icici-value"><span><b>ICICI Pru Value Strategy</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 13%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="emkay-golden"><span><b>Emkay Golden Decade PMS</b> <span class="muted">(Multi Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 13%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="icici-pipe"><span><b>ICICI Pru PIPE Strategy</b> <span class="muted">(Mid & Small Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 25%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="abakkus-emerging"><span><b>Abakkus Emerging Opp Approach</b> <span class="muted">(Mid & Small Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 27%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="sageone"><span><b>SageOne Core Portfolio</b> <span class="muted">(Mid & Small Cap)</span><span class="pms-meta">Min ₹2 Cr · Returns SI 25%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="carnelian"><span><b>Carnelian Shift Strategy</b> <span class="muted">(Mid & Small Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 31%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="burman"><span><b>Burman Capital Management PMS</b> <span class="muted">(Mid & Small Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI 21%</span></span></button>
+      <button type="button" class="pms-nav-item" data-name="tcg"><span><b>TCG Transformative Growth</b> <span class="muted">(Mid & Small Cap)</span><span class="pms-meta">Min ₹50 L · Returns SI —</span></span></button>
+    </div>
+    <div class="pms-nav-actions"><button type="button" class="pms-nav-clear">Collapse all</button></div>
+  </div>
+
+  <div id="pmsList" style="display:flex;flex-direction:column;gap:18px">
+    <div class="card pms-card" data-name="icici-largecap" data-pms="icici prudential largecap large cap strategy"><img src="reckoner-eqpms-icici-pru-largecap.png" alt="ICICI Prudential Largecap Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="renaissance" data-pms="renaissance opportunities portfolio large cap"><img src="reckoner-eqpms-renaissance-opportunities.png" alt="Renaissance Opportunities Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="unifi" data-pms="unifi capital blended rangoli multi cap"><img src="reckoner-eqpms-unifi-blended-rangoli.png" alt="UNIFI Capital Blended Rangoli" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="icici-contra" data-pms="icici prudential contra strategy multi cap"><img src="reckoner-eqpms-icici-pru-contra.png" alt="ICICI Prudential Contra Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="abakkus-allcap" data-pms="abakkus all cap approach multi"><img src="reckoner-eqpms-abakkus-all-cap.png" alt="Abakkus All Cap Approach" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="karma" data-pms="karma wealth builder portfolio multi cap"><img src="reckoner-eqpms-karma-wealth-builder.png" alt="Karma Wealth Builder Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="stallion" data-pms="stallion asset core fund portfolio multi cap"><img src="reckoner-eqpms-stallion-core-fund.png" alt="Stallion Asset Core Fund Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="buoyant" data-pms="buoyant capital opportunities strategy multi cap khivasara mistry"><img src="reckoner-eqpms-buoyant-opportunities.png" alt="Buoyant Capital – Opportunities Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="motilal-founders" data-pms="motilal oswal founders portfolio multi cap"><img src="reckoner-eqpms-motilal-oswal-founders.png" alt="Motilal Oswal Founders Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="girik" data-pms="girik multicap growth equity strategy multi cap"><img src="reckoner-eqpms-girik-multicap-growth.png" alt="Girik Multicap Growth Equity Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="aaa-india" data-pms="aaa india opportunity plan fund multi cap"><img src="reckoner-eqpms-aaa-india-opportunity.png" alt="AAA India Opportunity Plan Fund" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="aditya-birla" data-pms="aditya birla sun life india special opportunities portfolio multi cap"><img src="reckoner-eqpms-aditya-birla-india-special-opp.png" alt="Aditya Birla Sun Life India Special Opportunities Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="negen" data-pms="negen capital special situations dynamic allocation fund multi cap"><img src="reckoner-eqpms-negen-special-situations.png" alt="Negen Capital - Special Situations and Dynamic Allocation Fund" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="icici-value" data-pms="icici prudential value strategy multi cap"><img src="reckoner-eqpms-icici-pru-value.png" alt="ICICI Prudential Value Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="emkay-golden" data-pms="emkay golden decade pms multi cap sonthalia"><img src="reckoner-eqpms-emkay-golden-decade.png" alt="Emkay Golden Decade PMS" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="icici-pipe" data-pms="icici prudential pipe strategy mid small cap"><img src="reckoner-eqpms-icici-pru-pipe.png" alt="ICICI Prudential PIPE Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="abakkus-emerging" data-pms="abakkus emerging opportunities approach mid small cap"><img src="reckoner-eqpms-abakkus-emerging-opp.png" alt="Abakkus Emerging Opportunities Approach" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="sageone" data-pms="sageone core portfolio mid small cap"><img src="reckoner-eqpms-sageone-core-portfolio.png" alt="SageOne Core Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="carnelian" data-pms="carnelian shift strategy mid small cap bahety pharma engineering"><img src="reckoner-eqpms-carnelian-shift.png" alt="Carnelian Shift Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="burman" data-pms="burman capital management pms mid small cap"><img src="reckoner-eqpms-burman-capital.png" alt="Burman Capital Management PMS" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="tcg" data-pms="tcg transformative growth portfolio mid small cap"><img src="reckoner-eqpms-tcg-transformative-growth.png" alt="TCG Transformative Growth Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+  </div>
+
+  <div id="pmsNoResults" style="text-align:center;padding:30px;color:#888;font-style:italic">↑ Click a product name above to open its one-pager. You can open as many as you like.</div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>This material is intended for informational purposes only and does not constitute investment advice or a research report as defined under the SEBI (Research Analyst) Regulations, 2014. The views expressed are not tailored to any specific investor(s). Past performance is not indicative of future results. Investment products and market outlooks are subject to risks, including potential loss of principal. Investors should independently evaluate all information and consult their financial advisor before making any investment decisions. Data and information used in this post are sourced on as is basis from publicly available information and third-party reports/sites. Centricity (including its affiliates, directors, and employees) assumes no liability for any loss arising from the use of this material.</div>
+  <div style="margin-top:8px">Centricity Advisory Services Private Limited | Registered Office: 203B, 2nd Floor, Tower B, Global Business Park, DLF QE, Gurgaon, Haryana, India, 122002<br/>CIN: U67190HR2022PTC104568 | SEBI Registered Investment Adviser No. INA000018559</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+<script>
+(function(){
+  var G1='Large Cap',G2='Multi Cap',G3='Mid &amp; Small Cap';
+  var FUNDS=[
+    {k:'iciclc',n:'ICICI Pru Largecap',g:G1,r:{cap:'Large Cap',style:'Diversified large-cap · top-down + bottom-up',r1y:'~6%',r3y:'17%',r5y:'15%',si:'15%',aum:'~853',stocks:'25',mgr:'C. Narayanan / G. Gupta',fee:'2.25%'},s:{ret:3,risk:5,track:4,cost:3}},
+    {k:'renaissance',n:'Renaissance Opportunities',g:G1,r:{cap:'Large Cap',style:'Quality businesses · bottom-up',r1y:'~3%',r3y:'13%',r5y:'16%',si:'&gt;15%',aum:'~592',stocks:'20–25',mgr:'Pankaj Murarka',fee:'2.50%'},s:{ret:3,risk:5,track:4,cost:2}},
+    {k:'unifi',n:'UNIFI Blended Rangoli',g:G2,r:{cap:'Multi Cap',style:'Blend of 7 strategies (GARP, special-sit)',r1y:'~4%',r3y:'15%',r5y:'19%',si:'13%',aum:'~11,914',stocks:'15–20',mgr:'Prithvi Raj E',fee:'2.00%'},s:{ret:4,risk:3,track:4,cost:4}},
+    {k:'icicicontra',n:'ICICI Pru Contra',g:G2,r:{cap:'Multi Cap',style:'Contrarian',r1y:'~5%',r3y:'20%',r5y:'14%',si:'18%',aum:'~13,391',stocks:'32',mgr:'A. Shah / C. Narayanan',fee:'2.25%'},s:{ret:4,risk:4,track:4,cost:3}},
+    {k:'abakkusall',n:'Abakkus All Cap',g:G2,r:{cap:'Multi Cap',style:'MEETS · value + momentum',r1y:'~6%',r3y:'18%',r5y:'17%',si:'23%',aum:'~7,541',stocks:'25–30',mgr:'S. Singhania / A. Chowhan',fee:'2.50%'},s:{ret:5,risk:4,track:3,cost:2}},
+    {k:'karma',n:'Karma Wealth Builder',g:G2,r:{cap:'Multi Cap',style:'Benchmark-agnostic growth',r1y:'~3%',r3y:'19%',r5y:'16%',si:'11%',aum:'~5,847',stocks:'25–30',mgr:'Rushabh Sheth',fee:'2.50%'},s:{ret:4,risk:3,track:4,cost:2}},
+    {k:'stallion',n:'Stallion Asset Core',g:G2,r:{cap:'Multi Cap',style:'Monopolies / emerging monopolies (4M)',r1y:'~4%',r3y:'25%',r5y:'24%',si:'15%',aum:'~6,992',stocks:'—',mgr:'Amit Jeswani',fee:'2.50%'},s:{ret:5,risk:3,track:3,cost:2}},
+    {k:'buoyant',n:'Buoyant Opportunities',g:G2,r:{cap:'Multi Cap',style:'Concentrated bets · sector rotation',r1y:'~4%',r3y:'22%',r5y:'23%',si:'21%',aum:'~11,535',stocks:'32',mgr:'Khivasara / Mistry',fee:'2.00%'},s:{ret:5,risk:4,track:4,cost:4}},
+    {k:'mofounders',n:'MO Founders',g:G2,r:{cap:'Multi Cap',style:'Founder-led companies · QGLP',r1y:'~9%',r3y:'— (since Mar-23)',r5y:'—',si:'26%',aum:'~3,864',stocks:'20–25',mgr:'Anand / Agrawal / Mehta',fee:'2.50%'},s:{ret:5,risk:4,track:2,cost:2}},
+    {k:'girik',n:'Girik Multicap Growth',g:G2,r:{cap:'Multi Cap',style:'CANSLIM · emerging leaders',r1y:'~4%',r3y:'21%',r5y:'15%',si:'18% (10Y)',aum:'~1,507',stocks:'30–35',mgr:'C. Singh / V. Daga',fee:'1.00% + carry'},s:{ret:4,risk:3,track:5,cost:5}},
+    {k:'aaa',n:'AAA India Opportunity',g:G2,r:{cap:'Multi Cap',style:'Research-driven market leaders',r1y:'~6%',r3y:'16%',r5y:'14%',si:'12%',aum:'~2,159',stocks:'49',mgr:'Rajesh Kothari',fee:'2.50%'},s:{ret:3,risk:4,track:4,cost:2}},
+    {k:'absl',n:'ABSL India Special Opp',g:G2,r:{cap:'Multi Cap',style:'Special situations · top-down',r1y:'~7%',r3y:'15%',r5y:'13%',si:'14%',aum:'~1,196',stocks:'10–20',mgr:'S. Narayan / S. Shah',fee:'2.50%'},s:{ret:3,risk:4,track:3,cost:2}},
+    {k:'negen',n:'Negen Special Situations',g:G2,r:{cap:'Multi Cap (small/mid tilt)',style:'Special situations · spin-offs',r1y:'~4%',r3y:'26%',r5y:'23%',si:'17%',aum:'~1,343',stocks:'~35',mgr:'Neil Bahal',fee:'2.50%'},s:{ret:5,risk:2,track:4,cost:2}},
+    {k:'icicivalue',n:'ICICI Pru Value',g:G2,r:{cap:'Multi Cap',style:'Value · undervalued',r1y:'~4%',r3y:'16%',r5y:'18%',si:'13%',aum:'~1,096',stocks:'32',mgr:'A. Shah / C. Narayanan',fee:'2.25%'},s:{ret:4,risk:4,track:5,cost:3}},
+    {k:'emkay',n:'Emkay Golden Decade',g:G2,r:{cap:'Multi Cap',style:'5 structural themes',r1y:'~5%',r3y:'— (since Oct-23)',r5y:'—',si:'13%',aum:'—',stocks:'25–35',mgr:'Manish Sonthalia',fee:'2.50%'},s:{ret:3,risk:3,track:2,cost:2}},
+    {k:'icicipipe',n:'ICICI Pru PIPE',g:G3,r:{cap:'Mid &amp; Small Cap',style:'Mid/small · market-cap agnostic',r1y:'~8%',r3y:'24%',r5y:'25%',si:'25%',aum:'~7,380',stocks:'—',mgr:'C. Narayanan / G. Gupta',fee:'2.25%'},s:{ret:5,risk:2,track:4,cost:3}},
+    {k:'abakkusem',n:'Abakkus Emerging Opp',g:G3,r:{cap:'Mid &amp; Small Cap',style:'MEETS · mid/small alpha',r1y:'~7%',r3y:'21%',r5y:'27%',si:'27%',aum:'~5,753',stocks:'25–30',mgr:'S. Singhania / A. Chowhan',fee:'2.50%'},s:{ret:5,risk:2,track:4,cost:2}},
+    {k:'sageone',n:'SageOne Core',g:G3,r:{cap:'Mid &amp; Small Cap',style:'High-conviction growth',r1y:'~4%',r3y:'25%',r5y:'18%',si:'25%',aum:'~4,120',stocks:'18',mgr:'Samit Vartak',fee:'2.50%'},s:{ret:5,risk:2,track:5,cost:2}},
+    {k:'carnelian',n:'Carnelian Shift',g:G3,r:{cap:'Mid &amp; Small Cap',style:'Manufacturing + Tech thematic (Magic + Shift)',r1y:'~5%',r3y:'26%',r5y:'25%',si:'31%',aum:'~5,100',stocks:'20–25',mgr:'Manoj Bahety',fee:'2.50%'},s:{ret:5,risk:2,track:4,cost:2}},
+    {k:'burman',n:'Burman Capital',g:G3,r:{cap:'Mid &amp; Small Cap',style:'Concentrated · index-agnostic',r1y:'~4%',r3y:'15%',r5y:'20%',si:'21%',aum:'~423',stocks:'10–15',mgr:'Abbas Gupta',fee:'1.25% + carry'},s:{ret:4,risk:2,track:3,cost:5}},
+    {k:'tcg',n:'TCG Transformative Growth',g:G3,r:{cap:'Mid &amp; Small Cap',style:'Liquid small-caps · special situations',r1y:'~4%',r3y:'— (since Oct-24)',r5y:'—',si:'—',aum:'~147',stocks:'15–20',mgr:'Vivek Ganguly',fee:'2.50%'},s:{ret:3,risk:2,track:1,cost:2}}
+  ];
+  var CRIT=[['cap','Cap segment'],['style','Style / approach'],['r1y','1-Year'],['r3y','3-Year'],['r5y','5-Year'],['si','Since inception'],['aum','AUM (₹ cr)'],['stocks','No. of stocks'],['mgr','Fund manager'],['fee','Fixed fee']];
+  var PRI={balanced:'best overall balance of return, risk, track record and cost',return:'the strongest 3-year return',risk:'the most large-cap-tilted (lower-volatility) profile',track:'the longest, most consistent track record',cost:'the lowest fixed fee'};
+  var FLD={return:'r3y',risk:'cap',track:'si',cost:'fee'};
+  var byk={}; FUNDS.forEach(function(f){byk[f.k]=f;});
+  var sel=['stallion','buoyant','sageone'], pri='balanced';
+  var pick=document.getElementById('cmpPick'), tbl=document.getElementById('cmpTbl'), ver=document.getElementById('cmpVerdict'), pbtns=document.querySelectorAll('#cmpPri button');
+  if(!pick||!tbl) return;
+  function score(f){ return pri==='balanced'?(f.s.ret+f.s.risk+f.s.track+f.s.cost):f.s[pri]; }
+  function winner(){ var best=null,bs=-1; sel.forEach(function(k){ var f=byk[k],sc=score(f); if(sc>bs){bs=sc;best=f;} }); return best; }
+  function renderPick(){
+    pick.innerHTML='';
+    [G1,G2,G3].forEach(function(grp){
+      var lab=document.createElement('div'); lab.className='cmp-pickgrp'; lab.innerHTML=grp; pick.appendChild(lab);
+      FUNDS.filter(function(f){return f.g===grp;}).forEach(function(f){
+        var on=sel.indexOf(f.k)>-1;
+        var b=document.createElement('button'); b.type='button';
+        b.className='pk'+(on?' sel':'')+((sel.length>=3&&!on)?' dim':'');
+        b.innerHTML=f.n+(on?' <span class="pkx">✓</span>':'');
+        b.addEventListener('click',function(){ var i=sel.indexOf(f.k); if(i>-1){sel.splice(i,1);} else if(sel.length<3){sel.push(f.k);} render(); });
+        pick.appendChild(b);
+      });
+    });
+  }
+  function render(){
+    renderPick();
+    var sf=sel.map(function(k){return byk[k];}), w=(sf.length>=2)?winner():null;
+    var h='<thead><tr><th>Criterion</th>'+sf.map(function(f){return '<th'+(w&&f.k===w.k?' class="win"':'')+'>'+f.n+'</th>';}).join('')+'</tr></thead>';
+    var b='<tbody>'+CRIT.map(function(c){return '<tr><td>'+c[1]+'</td>'+sf.map(function(f){return '<td'+(w&&f.k===w.k?' class="win"':'')+'>'+f.r[c[0]]+'</td>';}).join('')+'</tr>';}).join('')+'</tbody>';
+    tbl.innerHTML=h+b;
+    if(sf.length<2){ ver.innerHTML='<span class="vb">Pick funds</span> Select at least two strategies above to compare.'; }
+    else { ver.innerHTML='<span class="vb">Best fit</span> <b>'+w.n+'</b> — '+PRI[pri]+(pri!=='balanced'?': '+w.r[FLD[pri]]:'')+'.'; }
+    pbtns.forEach(function(x){x.classList.toggle('on',x.dataset.pri===pri);});
+  }
+  pbtns.forEach(function(x){ x.addEventListener('click',function(){ pri=x.dataset.pri; render(); }); });
+  render();
+  var trg=document.getElementById('cmpTrigger'), modal=document.getElementById('cmpModal'), cl=document.getElementById('cmpClose');
+  function op(){ if(modal){modal.removeAttribute('hidden');document.body.style.overflow='hidden';} }
+  function cz(){ if(modal){modal.setAttribute('hidden','');document.body.style.overflow='';} }
+  if(trg)trg.addEventListener('click',op); if(cl)cl.addEventListener('click',cz);
+  if(modal)modal.addEventListener('click',function(e){if(e.target===modal)cz();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')cz();});
+})();
+</script>
+<script>
+/* Robust "Collapse all" — closes every open one-pager (idempotent, defensive) */
+(function(){
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest&&e.target.closest('.pms-nav-clear');
+    if(!btn) return;
+    document.querySelectorAll('.pms-nav-item.active').forEach(function(i){ i.classList.remove('active'); i.setAttribute('aria-pressed','false'); });
+    document.querySelectorAll('.pms-card.is-open').forEach(function(c){ c.classList.remove('is-open'); });
+    var none=document.getElementById('pmsNoResults'); if(none){ none.style.display='block'; }
+  });
+})();
+</script>
+</body>
+</html>

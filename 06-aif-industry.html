@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>06 · AIF Industry — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body[data-page="06-aif-industry"] section{padding:26px 32px;border-bottom:none}
+  .mo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .mo-head .lhs{display:flex;align-items:flex-start;gap:18px}
+  .mo-01{font-family:Cambria,Georgia,serif;font-size:44px;font-weight:700;color:#C19A63;line-height:.9}
+  .mo-title{font-family:Cambria,Georgia,serif;font-size:29px;font-weight:700;letter-spacing:.5px;color:#F2ECE0;text-transform:uppercase;line-height:1.05;margin:0}
+  .mo-sources{font-style:italic;color:rgba(242,236,224,.5);font-size:12.5px;margin-top:6px;letter-spacing:.3px}
+  .mo-updated{font-style:italic;color:rgba(242,236,224,.42);font-size:12px}
+  .mo-divider{height:1px;background:linear-gradient(90deg,rgba(189,149,104,.4),rgba(189,149,104,.1));margin:16px 0 22px}
+  .mo-rhs{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .lm-tile{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:20px;border:none;border-radius:6px;padding:16px 24px;text-decoration:none;background:linear-gradient(135deg,#D2AA72,#B0884F);transition:filter .2s,box-shadow .2s;min-width:300px;box-shadow:0 4px 16px rgba(189,149,104,.3)}
+  .lm-tile:hover{filter:brightness(1.07);box-shadow:0 8px 26px rgba(189,149,104,.45)}
+  .lm-tile .lm-eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(26,18,8,.62);font-weight:700;display:block}
+  .lm-tile .lm-title{font-size:18px;color:#1A1208;font-weight:700;margin-top:4px;display:block}
+  .lm-tile .lm-arrow{color:#1A1208;font-size:24px;font-weight:700}
+
+  .mf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+  .mf-kpi{border:1px solid rgba(189,149,104,.2);border-radius:6px;background:rgba(255,255,255,.012);padding:20px 22px;text-align:center}
+  .mf-klbl{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:#BD9568;font-weight:600;min-height:28px}
+  .mf-kval{font-family:Cambria,Georgia,serif;font-size:34px;font-weight:700;color:#F2ECE0;margin-top:8px;line-height:1}
+  .mf-kval small{font-size:15px;color:rgba(242,236,224,.55)}
+  .mf-ksub{font-size:12px;margin-top:11px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .mf-ksub .ar{font-size:8px}
+  .mf-ksub .up{color:#7FB48F;font-weight:700}
+  .mf-ksub .pv{color:rgba(242,236,224,.45)}
+
+  .mf-charts{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+  .mf-cc{border:1px solid rgba(189,149,104,.2);border-radius:6px;background:rgba(255,255,255,.012);padding:18px 22px 16px}
+  .mf-cct{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#C19A63;font-weight:600;margin-bottom:12px}
+  .mf-cw{position:relative;height:262px}
+  .mf-donut{position:relative;height:196px}
+  .mf-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+  .mf-center .v{font-family:Cambria,Georgia,serif;font-size:23px;font-weight:700;color:#F2ECE0}
+  .mf-center .l{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(242,236,224,.42);margin-top:2px}
+  .mf-leg{margin-top:14px}
+  .mf-leg .row{display:flex;align-items:center;gap:9px;font-size:12px;padding:6px 0;border-top:1px solid rgba(189,149,104,.1)}
+  .mf-leg .row:first-child{border-top:none}
+  .mf-leg .dot{width:9px;height:9px;border-radius:2px;flex:0 0 auto}
+  .mf-leg .nm{color:#F2ECE0;font-weight:600;min-width:48px}
+  .mf-leg .ds{color:rgba(242,236,224,.55);flex:1}
+  .mf-leg .pc{color:#C19A63;font-weight:700;min-width:36px;text-align:right}
+
+  .ee-take{border:1px solid rgba(189,149,104,.3);border-left:3px solid #C19A63;border-radius:4px;background:rgba(189,149,104,.06);padding:16px 22px;margin-top:20px}
+  .ee-take .h{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#C19A63;font-weight:600;margin-bottom:10px}
+  .ee-take ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 26px}
+  .ee-take li{position:relative;padding-left:18px;font-size:13px;color:rgba(242,236,224,.72);line-height:1.55}
+  .ee-take li::before{content:'▸';position:absolute;left:0;top:1px;color:#C19A63;font-size:11px}
+  .ee-take li b{color:#F2ECE0;font-weight:700}
+  @media (max-width:980px){ .mf-kpis{grid-template-columns:repeat(2,1fr)} .mf-charts{grid-template-columns:1fr} .ee-take ul{grid-template-columns:1fr} }
+</style>
+</head>
+<body class="view-mode pastel" data-page="06-aif-industry">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">06 · AIF INDUSTRY</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+  </div>
+</div>
+
+<section>
+  <div class="mo-head">
+    <div class="lhs">
+      <div class="mo-01">06</div>
+      <div>
+        <h2 class="mo-title">AIF Industry</h2>
+        <div class="mo-sources">Source: SEBI</div>
+      </div>
+    </div>
+    <div class="mo-rhs"><a class="lm-tile" href="about-aif.html" title="Learn more about AIFs"><span class="lm-txt"><span class="lm-eyebrow">Learn more</span><span class="lm-title">About AIFs</span></span><span class="lm-arrow">→</span></a></div>
+  </div>
+  <div class="mo-divider"></div>
+
+  <div class="mf-kpis">
+    <div class="mf-kpi">
+      <div class="mf-klbl">Commitments Raised</div>
+      <div class="mf-kval">₹<span contenteditable="true">15.74</span> <small>L Cr</small></div>
+      <div class="mf-ksub"><span class="up"><span class="ar">▲</span> 10.8%</span><span class="pv">vs ₹14.20 L Cr · Mar-25</span></div>
+    </div>
+    <div class="mf-kpi">
+      <div class="mf-klbl">Funds Raised</div>
+      <div class="mf-kval">₹<span contenteditable="true">6.78</span> <small>L Cr</small></div>
+      <div class="mf-ksub"><span class="pv">Capital drawn down</span></div>
+    </div>
+    <div class="mf-kpi">
+      <div class="mf-klbl">Investments Deployed</div>
+      <div class="mf-kval">₹<span contenteditable="true">6.45</span> <small>L Cr</small></div>
+      <div class="mf-ksub"><span class="pv">Deployed into assets</span></div>
+    </div>
+    <div class="mf-kpi">
+      <div class="mf-klbl">Cat II Share</div>
+      <div class="mf-kval"><span contenteditable="true">78</span><small>%</small></div>
+      <div class="mf-ksub"><span class="pv">Largest category</span></div>
+    </div>
+  </div>
+
+  <div class="mf-charts">
+    <div class="mf-cc">
+      <div class="mf-cct">Commitments · Growth Trend · ₹ L Cr</div>
+      <div class="mf-cw"><canvas id="aifTrend"></canvas></div>
+    </div>
+    <div class="mf-cc">
+      <div class="mf-cct">Commitments by Category</div>
+      <div class="mf-donut"><canvas id="aifCat"></canvas><div class="mf-center"><div class="v">₹15.7 L Cr</div><div class="l">Commitments</div></div></div>
+      <div class="mf-leg">
+        <div class="row"><span class="dot" style="background:#C8A06E"></span><span class="nm">Cat II</span><span class="ds">PE-VC &amp; private credit</span><span class="pc">78%</span></div>
+        <div class="row"><span class="dot" style="background:#8A8175"></span><span class="nm">Cat III</span><span class="ds">Public-market / long-short</span><span class="pc">12%</span></div>
+        <div class="row"><span class="dot" style="background:#D9C2A0"></span><span class="nm">Cat I</span><span class="ds">VC, infra, social</span><span class="pc">10%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ee-take">
+    <div class="h">What it means</div>
+    <ul>
+      <li><b>Steady structural growth</b> — commitments ₹5.35 → ₹15.74 L Cr since Mar-21 (~25% CAGR), up ~11% in the last nine months.</li>
+      <li><b>A private-credit story</b> — Cat II (PE-VC + private credit) is 78% of commitments; Cat III (public-market AIFs) is growing but still ~12%.</li>
+      <li><b>Large dry powder</b> — only ~41% of commitments are deployed (₹6.45 of ₹15.74 L Cr); the undrawn ~₹9 L Cr is why drawdown schedules matter (page 20).</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>This material is intended for informational purposes only and does not constitute investment advice or a research report as defined under the SEBI (Research Analyst) Regulations, 2014. The views expressed are not tailored to any specific investor(s). Past performance is not indicative of future results. Investment products and market outlooks are subject to risks, including potential loss of principal. Investors should independently evaluate all information and consult their financial advisor before making any investment decisions. Data and information used in this post are sourced on as is basis from publicly available information and third-party reports/sites. Centricity (including its affiliates, directors, and employees) assumes no liability for any loss arising from the use of this material.</div>
+  <div style="margin-top:8px">Centricity Advisory Services Private Limited | Registered Office: 203B, 2nd Floor, Tower B, Global Business Park, DLF QE, Gurgaon, Haryana, India, 122002<br/>CIN: U67190HR2022PTC104568 | SEBI Registered Investment Adviser No. INA000018559</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+<script>
+(function(){
+  window.addEventListener('load',function(){
+    if(!window.Chart) return;
+    var bar=document.getElementById('aifTrend');
+    if(bar) new Chart(bar,{type:'bar',
+      data:{labels:['Mar-21','Mar-22','Mar-23','Mar-24','Mar-25','Dec-25'],
+        datasets:[{data:[5.35,6.94,8.45,11.10,14.20,15.74],backgroundColor:function(c){return c.dataIndex===5?'#E2BB87':'#C8A06E';},borderRadius:3,maxBarThickness:40}]},
+      options:{responsive:true,maintainAspectRatio:false,animation:{duration:900,easing:'easeOutQuart'},
+        plugins:{legend:{display:false},tooltip:{enabled:true,displayColors:false,backgroundColor:'rgba(14,11,8,0.96)',borderColor:'rgba(189,149,104,0.5)',borderWidth:1,titleColor:'#D9B486',bodyColor:'#F2ECE0',bodyFont:{family:'Cambria,serif',size:14,weight:'700'},padding:10,cornerRadius:5,callbacks:{label:function(c){return '₹'+c.parsed.y.toFixed(2)+' L Cr';}}}},
+        scales:{y:{beginAtZero:true,grid:{color:'rgba(189,149,104,.08)'},border:{display:false},ticks:{color:'rgba(242,236,224,.38)',font:{size:10},callback:function(v){return '₹'+v;}}},
+          x:{grid:{display:false},border:{display:false},ticks:{color:'rgba(242,236,224,.5)',font:{size:10.5}}}}}});
+    var pie=document.getElementById('aifCat');
+    if(pie) new Chart(pie,{type:'doughnut',
+      data:{labels:['Cat II','Cat III','Cat I'],
+        datasets:[{data:[78,12,10],backgroundColor:['#C8A06E','#8A8175','#D9C2A0'],borderColor:'#0E0B08',borderWidth:2,hoverOffset:0}]},
+      options:{cutout:'70%',responsive:true,maintainAspectRatio:false,animation:{duration:900},
+        plugins:{legend:{display:false},tooltip:{enabled:true,displayColors:false,backgroundColor:'rgba(14,11,8,0.96)',borderColor:'rgba(189,149,104,0.5)',borderWidth:1,bodyColor:'#F2ECE0',bodyFont:{family:'Cambria,serif',size:13,weight:'700'},padding:9,cornerRadius:5,callbacks:{label:function(c){return c.label+' · '+c.parsed+'% of commitments';}}}}}});
+  });
+})();
+</script>
+</body>
+</html>
